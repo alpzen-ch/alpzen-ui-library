@@ -1,8 +1,12 @@
 'use client';
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
-import { tokens } from '../../theme/index.js';
-import { createFocusOutlineStyle, createHoverStyle } from '../../utilities/index.js';
+import { tokens, typography } from '../../theme/index.js';
+import {
+  createFocusOutlineStyle,
+  createHoverStyle,
+  createTransitionStyle,
+} from '../../utilities/index.js';
 import type { TableHeaderCellState } from './Table.types.js';
 import { useCellStyles } from './useCellStyles.js';
 
@@ -15,9 +19,7 @@ export const tableHeaderCellClassNames = {
 const useStyles = makeStyles({
   root: {
     color: tokens.colorNeutralForeground3,
-    fontSize: tokens.fontSizeBase200,
-    lineHeight: tokens.lineHeightBase200,
-    fontWeight: tokens.fontWeightMedium,
+    ...typography.captionStrong,
     whiteSpace: 'nowrap',
   },
   button: {
@@ -37,9 +39,7 @@ const useStyles = makeStyles({
     cursor: 'pointer',
     borderRadius: tokens.borderRadiusSmall,
     ...shorthands.borderStyle('none'),
-    transitionProperty: 'background-color, color',
-    transitionDuration: tokens.durationFast,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, color'),
     ...createHoverStyle({
       color: tokens.colorNeutralForeground1,
       backgroundColor: tokens.colorSubtleBackgroundHover,
@@ -49,19 +49,18 @@ const useStyles = makeStyles({
       backgroundColor: tokens.colorSubtleBackgroundPressed,
       transitionDuration: tokens.durationUltraFast,
     },
-    ':hover > span': { opacity: 1 },
     ':focus-visible > span': { opacity: 1 },
   },
+  revealIcon: { '@media (hover: hover)': { ':hover > span': { opacity: 1 } } },
   focus: createFocusOutlineStyle(),
   sorted: { color: tokens.colorNeutralForeground1 },
   sortIcon: {
     display: 'inline-flex',
+    fontSize: tokens.iconSizeSmall,
     opacity: 0,
     // Without hover, nothing else would show that the column can be sorted.
     '@media (hover: none)': { opacity: 0.6 },
-    transitionProperty: 'opacity, transform',
-    transitionDuration: tokens.durationFast,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('opacity, transform'),
   },
   iconVisible: { opacity: 1, '@media (hover: none)': { opacity: 1 } },
   iconDescending: { transform: 'rotate(180deg)' },
@@ -90,6 +89,7 @@ export const useTableHeaderCellStyles = (state: TableHeaderCellState): TableHead
         tableHeaderCellClassNames.button,
         styles.button,
         styles.focus,
+        styles.revealIcon,
         sortDirection && styles.sorted,
         button.className,
       ),

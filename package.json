@@ -19,7 +19,9 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm test -w @alpzen/react-components",
-    "test:package": "npm run test:package -w @alpzen/react-components"
+    "test:package": "npm run test:package -w @alpzen/react-components",
+    "test:browser": "npm run test:browser -w @alpzen/storybook",
+    "test:browser:update": "npm run test:browser:update -w @alpzen/storybook"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

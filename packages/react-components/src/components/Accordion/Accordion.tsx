@@ -4,7 +4,7 @@ import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { forwardRef, useContext, useId, useMemo } from 'react';
 import type { MouseEvent } from 'react';
 import { tokens } from '../../theme/index.js';
-import { useControllableState } from '../../utilities/index.js';
+import { useControllableState, createTransitionStyle } from '../../utilities/index.js';
 import type { AccordionItemProps, AccordionPanelProps, AccordionProps } from './Accordion.types.js';
 import { AccordionContext, AccordionItemContext } from './AccordionContext.js';
 
@@ -34,16 +34,15 @@ const useStyles = makeStyles({
     backgroundColor: tokens.colorNeutralBackground1,
     borderRadius: tokens.borderRadiusLarge,
     cornerShape: tokens.cornerShapeSmooth,
-    boxShadow: tokens.shadow2,
+    boxShadow: tokens.elevationCard,
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
     // Only visible in high contrast mode.
     ...shorthands.borderColor('transparent'),
-    transitionProperty: 'box-shadow',
-    transitionDuration: tokens.durationNormal,
+    ...createTransitionStyle('box-shadow'),
   },
   // An open item comes closer to the light.
-  itemCardsOpen: { boxShadow: tokens.shadow8 },
+  itemCardsOpen: { boxShadow: tokens.elevationRaised },
 
   // Animates between a height of zero and the height of the content.
   panel: {
@@ -52,10 +51,7 @@ const useStyles = makeStyles({
     opacity: 0,
     // Removes the closed content from the tab order and for screen readers.
     visibility: 'hidden',
-    transitionProperty: 'grid-template-rows, opacity, visibility',
-    transitionDuration: tokens.durationSlow,
-    transitionTimingFunction: tokens.curveDecelerate,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('grid-template-rows, opacity, visibility', 'expand'),
   },
   panelOpen: { gridTemplateRows: '1fr', opacity: 1, visibility: 'visible' },
   clip: { minHeight: 0, overflow: 'hidden' },

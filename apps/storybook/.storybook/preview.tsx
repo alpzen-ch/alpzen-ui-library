@@ -10,16 +10,25 @@ const preview: Preview = {
       description: 'Theme',
       toolbar: { icon: 'mirror', items: ['light', 'dark'], dynamicTitle: true },
     },
+    density: {
+      description: 'Density',
+      toolbar: {
+        icon: 'component',
+        items: ['compact', 'comfortable', 'spacious'],
+        dynamicTitle: true,
+      },
+    },
     dir: {
       description: 'Text direction',
       toolbar: { icon: 'transfer', items: ['ltr', 'rtl'], dynamicTitle: true },
     },
   },
-  initialGlobals: { theme: 'light', dir: 'ltr' },
+  initialGlobals: { theme: 'light', density: 'comfortable', dir: 'ltr' },
   decorators: [
     (Story, { globals }) => (
       <AlpzenProvider
         theme={globals.theme === 'dark' ? alpzenDarkTheme : alpzenLightTheme}
+        density={globals.density}
         dir={globals.dir === 'rtl' ? 'rtl' : 'ltr'}
         style={{ padding: 24 }}
       >

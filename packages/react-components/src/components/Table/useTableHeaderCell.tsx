@@ -3,19 +3,9 @@
 import { useContext } from 'react';
 import type { MouseEvent, Ref } from 'react';
 import { slot } from '../../utilities/index.js';
+import { Icon } from '../shared/Icon.js';
 import { TableSizeContext } from './TableContext.js';
 import type { TableHeaderCellProps, TableHeaderCellState } from './Table.types.js';
-
-const arrow = (
-  <svg width="1em" height="1em" viewBox="0 0 12 12" fill="none" stroke="currentColor">
-    <path
-      d="M6 10V2M2.5 5.5 6 2l3.5 3.5"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
 
 /** Behavior and accessibility of the header cell, without styles. */
 export const useTableHeaderCell = (
@@ -50,7 +40,7 @@ export const useTableHeaderCell = (
       ? slot.optional(sortIcon, {
           elementType: 'span',
           renderByDefault: true,
-          defaultProps: { 'aria-hidden': true, children: arrow },
+          defaultProps: { 'aria-hidden': true, children: <Icon name="arrowUp" /> },
         })
       : undefined,
   };

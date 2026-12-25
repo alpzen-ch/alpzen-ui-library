@@ -2,8 +2,8 @@ import type { ComponentPropsWithoutRef } from 'react';
 import type { ResolvedSlot, Slot } from '../../utilities/index.js';
 
 export interface CardOwnProps {
-  /** @default 'filled' */
-  appearance?: 'filled' | 'outline' | 'subtle';
+  /** `sunken` groups content inside another card. @default 'filled' */
+  appearance?: 'filled' | 'outline' | 'sunken' | 'subtle';
   /** Inner padding. @default 'medium' */
   size?: 'small' | 'medium' | 'large';
 }

@@ -1,48 +1,75 @@
-import { makeStyles, mergeClasses, tokens } from '@alpzen/react-components';
+import { makeStyles, tokens, typography } from '@alpzen/react-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-const levels = ['shadow2', 'shadow4', 'shadow8', 'shadow16', 'shadow28', 'shadow64'] as const;
+const levels = [
+  ['elevationSunken', 'Tracks and nested areas', tokens.colorNeutralBackgroundNested],
+  ['elevationFlat', 'Buttons and page areas', tokens.colorNeutralBackground1],
+  ['elevationCard', 'Cards', tokens.colorNeutralBackground1],
+  ['elevationControl', 'Selected segment, switch thumb', tokens.colorNeutralBackgroundControl],
+  ['elevationRaised', 'Hovered or open cards', tokens.colorNeutralBackground1],
+  ['elevationDropdown', 'Menus and tooltips', tokens.colorNeutralBackgroundFloating],
+  ['elevationPopover', 'Popovers', tokens.colorNeutralBackgroundFloating],
+  ['elevationDialog', 'Dialogs', tokens.colorNeutralBackgroundFloating],
+] as const;
 
 const useStyles = makeStyles({
+  page: {
+    display: 'grid',
+    gap: tokens.spacingXXXL,
+    boxSizing: 'border-box',
+    minHeight: '100vh',
+    alignContent: 'start',
+    margin: '-24px',
+    padding: tokens.spacingXXXL,
+    backgroundColor: tokens.colorNeutralBackground2,
+  },
   grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-    gap: '64px',
-    margin: '-24px',
-    padding: '64px',
-    backgroundColor: tokens.colorNeutralBackground2,
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: '48px',
   },
   surface: {
     display: 'grid',
-    placeItems: 'center',
+    alignContent: 'center',
+    justifyItems: 'center',
+    gap: tokens.spacingXS,
     height: '120px',
-    backgroundColor: tokens.colorNeutralBackground1,
-    borderRadius: tokens.borderRadiusXLarge,
+    textAlign: 'center',
+    borderRadius: tokens.borderRadiusLarge,
     cornerShape: tokens.cornerShapeSmooth,
   },
-  floating: { backgroundColor: tokens.colorNeutralBackgroundFloating },
+  name: typography.label,
+  use: { ...typography.caption, color: tokens.colorNeutralForeground3 },
 });
 
 const Elevation = () => {
   const styles = useStyles();
   return (
-    <div className={styles.grid}>
-      {levels.map((level) => (
-        <div
-          key={level}
-          className={mergeClasses(
-            styles.surface,
-            !['shadow2', 'shadow4', 'shadow8'].includes(level) && styles.floating,
-          )}
-          style={{ boxShadow: tokens[level] }}
-        >
-          {level}
-        </div>
-      ))}
+    <div className={styles.page}>
+      <div className={styles.grid}>
+        {levels.map(([level, use, backgroundColor]) => (
+          <div
+            key={level}
+            className={styles.surface}
+            style={{
+              backgroundColor,
+              boxShadow: tokens[level],
+              backgroundImage:
+                backgroundColor === tokens.colorNeutralBackgroundFloating
+                  ? tokens.gradientFloating
+                  : undefined,
+            }}
+          >
+            <span className={styles.name}>{level.replace('elevation', '')}</span>
+            <span className={styles.use}>{use}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
 
+/** One light in front of and slightly above the screen. The higher, the wider the shadow. */
 const meta = { title: 'Theme/Elevation', component: Elevation } satisfies Meta<typeof Elevation>;
 
 export default meta;

@@ -16,7 +16,7 @@ import { AlpzenProvider, alpzenDarkTheme, Button } from '@alpzen/react-component
 
 const ref = createRef<HTMLButtonElement>();
 export const App = () => (
-  <AlpzenProvider theme={alpzenDarkTheme}>
+  <AlpzenProvider theme={alpzenDarkTheme} density="compact">
     <Button ref={ref} appearance="primary" icon={<svg />}>Works</Button>
     <Button as="a" href="/docs">Docs</Button>
     {/* @ts-expect-error href needs as="a" */}

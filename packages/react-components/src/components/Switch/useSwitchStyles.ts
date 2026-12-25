@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 import { useChoiceStyles } from '../shared/useChoiceStyles.js';
 import type { SwitchState } from './Switch.types.js';
 
@@ -16,7 +17,7 @@ const useStyles = makeStyles({
   input: {
     width: '44px',
     ':enabled:not(:checked):active + .alp-Switch__indicator': {
-      backgroundColor: `color-mix(in srgb, ${tokens.colorNeutralStrokeControl} 70%, ${tokens.colorNeutralForeground1})`,
+      backgroundColor: tokens.colorNeutralTrackPressed,
     },
     ':enabled:checked + .alp-Switch__indicator': { backgroundColor: tokens.colorBrandBackground },
     ':enabled:checked:active + .alp-Switch__indicator': {
@@ -29,7 +30,7 @@ const useStyles = makeStyles({
     ':checked + .alp-Switch__indicator::after': { transform: 'translateX(16px)' },
     '@media (hover: hover)': {
       ':enabled:not(:checked):hover:not(:active) + .alp-Switch__indicator': {
-        backgroundColor: `color-mix(in srgb, ${tokens.colorNeutralStrokeControl} 85%, ${tokens.colorNeutralForeground1})`,
+        backgroundColor: tokens.colorNeutralTrackHover,
       },
       ':enabled:checked:hover:not(:active) + .alp-Switch__indicator': {
         backgroundColor: tokens.colorBrandBackgroundHover,
@@ -47,9 +48,9 @@ const useStyles = makeStyles({
   },
   indicator: {
     width: '36px',
-    height: '20px',
-    marginBlock: tokens.spacingSNudge,
-    backgroundColor: tokens.colorNeutralStrokeControl,
+    height: tokens.iconSizeMedium,
+    marginBlock: `calc((${tokens.controlHeightMedium} - ${tokens.iconSizeMedium}) / 2)`,
+    backgroundColor: tokens.colorNeutralTrack,
     borderRadius: tokens.borderRadiusCircular,
     // Visible with an error and in high contrast mode.
     ...shorthands.borderWidth(tokens.strokeWidthThin),
@@ -60,14 +61,12 @@ const useStyles = makeStyles({
       position: 'absolute',
       top: '1px',
       insetInlineStart: '1px',
-      width: '16px',
-      height: '16px',
+      width: tokens.iconSizeSmall,
+      height: tokens.iconSizeSmall,
       borderRadius: tokens.borderRadiusCircular,
       backgroundColor: tokens.colorNeutralForegroundOnBrand,
-      transitionProperty: 'transform',
-      transitionDuration: tokens.durationNormal,
-      transitionTimingFunction: tokens.curveDecelerate,
-      '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+      boxShadow: tokens.elevationControl,
+      ...createTransitionStyle('transform', 'move'),
       '@media (forced-colors: active)': { backgroundColor: 'ButtonText' },
     },
   },
@@ -78,9 +77,9 @@ const useStyles = makeStyles({
   },
   indicatorLarge: {
     width: '44px',
-    height: '24px',
-    marginBlock: tokens.spacingS,
-    '::after': { width: '20px', height: '20px' },
+    height: tokens.iconSizeLarge,
+    marginBlock: `calc((${tokens.controlHeightLarge} - ${tokens.iconSizeLarge}) / 2)`,
+    '::after': { width: tokens.iconSizeMedium, height: tokens.iconSizeMedium },
   },
 });
 

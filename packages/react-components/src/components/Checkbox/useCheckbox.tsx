@@ -4,26 +4,14 @@ import { useEffect, useRef } from 'react';
 import type { Ref } from 'react';
 import { useMergedRefs } from '../../utilities/index.js';
 import { useFieldControlProps } from '../Field/index.js';
+import { Icon } from '../shared/Icon.js';
 import { useChoice } from '../shared/useChoice.js';
 import type { CheckboxProps, CheckboxState } from './Checkbox.types.js';
 
-const icon = {
-  viewBox: '0 0 16 16',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-} as const;
-
 const icons = (
   <>
-    <svg {...icon}>
-      <path d="m3.75 8.25 2.9 2.9 5.6-6.3" />
-    </svg>
-    <svg {...icon}>
-      <path d="M4 8h8" />
-    </svg>
+    <Icon name="check" bold />
+    <Icon name="dash" bold />
   </>
 );
 

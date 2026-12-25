@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 import type { ChoiceState } from './choice.types.js';
 
 const useStyles = makeStyles({
@@ -31,6 +32,7 @@ const useStyles = makeStyles({
     margin: 0,
     opacity: 0,
     cursor: 'pointer',
+    ':active + span': { transitionDuration: tokens.durationUltraFast },
     ':disabled': { cursor: 'not-allowed' },
     ':disabled ~ label': { color: tokens.colorNeutralForegroundDisabled, cursor: 'not-allowed' },
     ':focus-visible + span': {
@@ -46,20 +48,17 @@ const useStyles = makeStyles({
     position: 'relative',
     flexShrink: 0,
     boxSizing: 'border-box',
-    transitionProperty: 'background-color, border-color',
-    transitionDuration: tokens.durationFast,
-    transitionTimingFunction: tokens.curveEasyEase,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, border-color'),
   },
 
   label: { cursor: 'pointer' },
   medium: {
-    paddingBlock: tokens.spacingSNudge,
+    paddingBlock: `calc((${tokens.controlHeightMedium} - ${tokens.lineHeightBase300}) / 2)`,
     fontSize: tokens.fontSizeBase300,
     lineHeight: tokens.lineHeightBase300,
   },
   large: {
-    paddingBlock: '9px',
+    paddingBlock: `calc((${tokens.controlHeightLarge} - ${tokens.lineHeightBase400}) / 2)`,
     fontSize: tokens.fontSizeBase400,
     lineHeight: tokens.lineHeightBase400,
   },

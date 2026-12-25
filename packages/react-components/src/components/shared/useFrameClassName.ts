@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 
 const useFrameStyles = makeStyles({
   base: {
@@ -17,10 +18,7 @@ const useFrameStyles = makeStyles({
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
     ...shorthands.borderColor(tokens.colorNeutralStrokeControl),
-    transitionProperty: 'background-color, border-color',
-    transitionDuration: tokens.durationFaster,
-    transitionTimingFunction: tokens.curveEasyEase,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, border-color'),
     '@media (hover: hover)': {
       ':hover:not(:focus-within)': {
         ...shorthands.borderColor(tokens.colorNeutralStrokeAccessible),
@@ -36,7 +34,7 @@ const useFrameStyles = makeStyles({
     },
   },
   outline: { backgroundColor: tokens.colorNeutralBackground1 },
-  filled: { backgroundColor: tokens.colorNeutralBackground3 },
+  filled: { backgroundColor: tokens.colorNeutralBackgroundNested },
   invalid: {
     ...shorthands.borderColor(tokens.colorDangerForeground),
     '@media (hover: hover)': {

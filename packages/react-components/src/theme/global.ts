@@ -1,3 +1,6 @@
+import { densityTokens } from './density.js';
+import { elevationTokens, shadowTokens } from './lighting.js';
+
 /** Tokens that do not depend on the color scheme. */
 export const globalTokens = {
   fontFamilyBase:
@@ -27,6 +30,15 @@ export const globalTokens = {
   fontWeightSemibold: '600',
   fontWeightBold: '700',
 
+  letterSpacingTight: '-0.01em',
+  letterSpacingTighter: '-0.02em',
+
+  /** All icons share one line weight, whatever their size. */
+  iconStrokeWidth: '1.5px',
+  iconSizeSmall: '16px',
+  iconSizeMedium: '20px',
+  iconSizeLarge: '24px',
+
   spacingNone: '0',
   spacingXXS: '2px',
   spacingXS: '4px',
@@ -40,6 +52,7 @@ export const globalTokens = {
   spacingXXXL: '32px',
 
   borderRadiusNone: '0',
+  borderRadiusXSmall: '4px',
   borderRadiusSmall: '6px',
   borderRadiusMedium: '8px',
   borderRadiusLarge: '12px',
@@ -60,4 +73,12 @@ export const globalTokens = {
   curveEasyEase: 'cubic-bezier(0.33, 0, 0.67, 1)',
   curveDecelerate: 'cubic-bezier(0, 0, 0, 1)',
   curveAccelerate: 'cubic-bezier(1, 0, 1, 1)',
+
+  /** Direction of the light. A positive value moves shadows down, or to the right. */
+  lightOffsetX: '0',
+  lightOffsetY: '1',
+
+  ...densityTokens.comfortable,
+  ...shadowTokens,
+  ...elevationTokens,
 };

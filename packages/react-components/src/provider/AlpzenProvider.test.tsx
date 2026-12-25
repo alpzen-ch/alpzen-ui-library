@@ -29,6 +29,26 @@ it('merges partial nested themes and inherits the direction', () => {
   expect(screen.getByTestId('probe')).toHaveTextContent('rtl dark 99px');
 });
 
+it('inherits the density and keeps it when a nested provider changes the theme', () => {
+  render(
+    <AlpzenProvider density="compact">
+      <AlpzenProvider theme={alpzenDarkTheme} data-testid="nested" />
+      <AlpzenProvider density="spacious" data-testid="spacious" />
+    </AlpzenProvider>,
+  );
+  const height = (id: string) =>
+    screen.getByTestId(id).style.getPropertyValue('--alp-controlHeightMedium');
+  expect(height('nested')).toBe('28px');
+  expect(height('spacious')).toBe('40px');
+});
+
+it('uses sizes from the theme when no density is set', () => {
+  render(<AlpzenProvider theme={{ controlHeightMedium: '34px' }} data-testid="root" />);
+  expect(screen.getByTestId('root').style.getPropertyValue('--alp-controlHeightMedium')).toBe(
+    '34px',
+  );
+});
+
 it('forwards ref, className and style', () => {
   const ref = createRef<HTMLDivElement>();
   render(<AlpzenProvider ref={ref} className="custom" style={{ padding: 4 }} />);

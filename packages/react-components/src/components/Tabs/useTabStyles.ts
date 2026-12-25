@@ -2,7 +2,11 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
-import { createFocusOutlineStyle, createHoverStyle } from '../../utilities/index.js';
+import {
+  createFocusOutlineStyle,
+  createHoverStyle,
+  createTransitionStyle,
+} from '../../utilities/index.js';
 import type { TabState } from './Tabs.types.js';
 
 export const tabClassNames = { root: 'alp-Tab', icon: 'alp-Tab__icon' };
@@ -24,9 +28,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusMedium,
     cornerShape: tokens.cornerShapeSmooth,
     ...shorthands.borderStyle('none'),
-    transitionProperty: 'background-color, color',
-    transitionDuration: tokens.durationFast,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, color'),
     ...createHoverStyle({
       color: tokens.colorNeutralForeground1,
       backgroundColor: tokens.colorSubtleBackgroundHover,
@@ -65,31 +67,47 @@ const useStyles = makeStyles({
   },
 
   small: {
-    minHeight: '24px',
-    padding: `0 ${tokens.spacingS}`,
+    minHeight: tokens.controlHeightSmall,
+    padding: `0 ${tokens.controlPaddingSmall}`,
     gap: tokens.spacingXS,
     fontSize: tokens.fontSizeBase200,
     lineHeight: tokens.lineHeightBase200,
   },
   medium: {
-    minHeight: '30px',
-    padding: `0 ${tokens.spacingM}`,
+    minHeight: tokens.controlHeightMedium,
+    padding: `0 ${tokens.controlPaddingMedium}`,
     gap: tokens.spacingSNudge,
     fontSize: tokens.fontSizeBase300,
     lineHeight: tokens.lineHeightBase300,
   },
   large: {
-    minHeight: '38px',
-    padding: `0 ${tokens.spacingL}`,
+    minHeight: tokens.controlHeightLarge,
+    padding: `0 ${tokens.controlPaddingLarge}`,
     gap: tokens.spacingS,
     fontSize: tokens.fontSizeBase400,
     lineHeight: tokens.lineHeightBase400,
   },
-  underlineSmall: { minHeight: '32px' },
-  underlineMedium: { minHeight: '40px' },
-  underlineLarge: { minHeight: '48px' },
-  icon: { display: 'inline-flex', flexShrink: 0, fontSize: '1.25em' },
+  underlineSmall: { minHeight: `calc(${tokens.controlHeightSmall} + 8px)` },
+  segmentedSmall: { minHeight: `max(24px, calc(${tokens.controlHeightSmall} - 4px))` },
+  underlineMedium: { minHeight: `calc(${tokens.controlHeightMedium} + 8px)` },
+  segmentedMedium: { minHeight: `max(24px, calc(${tokens.controlHeightMedium} - 4px))` },
+  underlineLarge: { minHeight: `calc(${tokens.controlHeightLarge} + 8px)` },
+  segmentedLarge: { minHeight: `max(24px, calc(${tokens.controlHeightLarge} - 4px))` },
+  // The list around it has 2px padding, so that both together are as high as a button.
+  segmented: { borderRadius: tokens.borderRadiusSmall },
+  icon: { display: 'inline-flex', flexShrink: 0, marginInlineStart: '-2px' },
+  iconSmall: { fontSize: tokens.iconSizeSmall },
+  iconMedium: { fontSize: tokens.iconSizeMedium },
+  iconLarge: { fontSize: tokens.iconSizeLarge },
 });
+
+const segmentedSize = {
+  small: 'segmentedSmall',
+  medium: 'segmentedMedium',
+  large: 'segmentedLarge',
+} as const;
+
+const iconSize = { small: 'iconSmall', medium: 'iconMedium', large: 'iconLarge' } as const;
 
 const underlineSize = {
   small: 'underlineSmall',
@@ -112,6 +130,8 @@ export const useTabStyles = (state: TabState): TabState => {
         styles.focusInside,
         styles[size],
         appearance === 'underline' && !vertical && styles[underlineSize[size]],
+        appearance === 'segmented' && styles.segmented,
+        appearance === 'segmented' && styles[segmentedSize[size]],
         vertical && styles.vertical,
         selected && styles.selected,
         selected && appearance === 'segmented' && styles.selectedSegmented,
@@ -121,7 +141,12 @@ export const useTabStyles = (state: TabState): TabState => {
     },
     icon: icon && {
       ...icon,
-      className: mergeClasses(tabClassNames.icon, styles.icon, icon.className),
+      className: mergeClasses(
+        tabClassNames.icon,
+        styles.icon,
+        styles[iconSize[size]],
+        icon.className,
+      ),
     },
   };
 };

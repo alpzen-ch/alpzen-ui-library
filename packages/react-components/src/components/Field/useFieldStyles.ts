@@ -1,7 +1,7 @@
 'use client';
 
 import { makeStyles, mergeClasses } from '@griffel/react';
-import { tokens } from '../../theme/index.js';
+import { tokens, typography } from '../../theme/index.js';
 import type { FieldState } from './Field.types.js';
 
 export const fieldClassNames = {
@@ -30,17 +30,16 @@ const useStyles = makeStyles({
     columnGap: tokens.spacingL,
     '& > *': { gridColumnStart: '2' },
   },
-  label: { justifySelf: 'start', fontWeight: tokens.fontWeightMedium },
+  label: { justifySelf: 'start', ...typography.label },
   // In line with the text of a medium control.
   labelHorizontal: {
     gridColumnStart: '1',
     gridRowStart: '1',
-    paddingBlock: tokens.spacingSNudge,
+    paddingBlock: `calc((${tokens.controlHeightMedium} - ${tokens.lineHeightBase300}) / 2)`,
   },
   required: { color: tokens.colorDangerForeground },
   message: {
-    fontSize: tokens.fontSizeBase200,
-    lineHeight: tokens.lineHeightBase200,
+    ...typography.caption,
     color: tokens.colorNeutralForeground3,
   },
   validationMessage: { display: 'flex', gap: tokens.spacingXS },
@@ -53,7 +52,7 @@ const useStyles = makeStyles({
     alignItems: 'center',
     flexShrink: 0,
     height: tokens.lineHeightBase200,
-    fontSize: '14px',
+    fontSize: tokens.iconSizeSmall,
   },
 });
 

@@ -14,20 +14,20 @@ export const inputClassNames = {
 
 const useRootStyles = makeStyles({
   small: {
-    height: '24px',
-    paddingInline: tokens.spacingS,
+    height: tokens.controlHeightSmall,
+    paddingInline: tokens.fieldPaddingSmall,
     gap: tokens.spacingXS,
     fontSize: tokens.fontSizeBase200,
   },
   medium: {
-    height: '32px',
-    paddingInline: tokens.spacingMNudge,
+    height: tokens.controlHeightMedium,
+    paddingInline: tokens.fieldPaddingMedium,
     gap: tokens.spacingSNudge,
     fontSize: tokens.fontSizeBase300,
   },
   large: {
-    height: '40px',
-    paddingInline: tokens.spacingM,
+    height: tokens.controlHeightLarge,
+    paddingInline: tokens.fieldPaddingLarge,
     gap: tokens.spacingS,
     fontSize: tokens.fontSizeBase400,
   },

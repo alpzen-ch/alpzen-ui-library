@@ -3,22 +3,8 @@
 import type { ChangeEvent, Ref } from 'react';
 import { slot } from '../../utilities/index.js';
 import { useFieldControlProps } from '../Field/index.js';
+import { Icon } from '../shared/Icon.js';
 import type { SelectProps, SelectState } from './Select.types.js';
-
-const chevron = (
-  <svg
-    width="1em"
-    height="1em"
-    viewBox="0 0 16 16"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="m4 6 4 4 4-4" />
-  </svg>
-);
 
 /** Behavior of the select, without styles. */
 export const useSelect = (
@@ -59,7 +45,7 @@ export const useSelect = (
     icon: slot.optional(icon, {
       elementType: 'span',
       renderByDefault: true,
-      defaultProps: { 'aria-hidden': true, children: chevron },
+      defaultProps: { 'aria-hidden': true, children: <Icon name="chevronDown" /> },
     }),
   };
 };

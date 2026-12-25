@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 import { useChoiceStyles } from '../shared/useChoiceStyles.js';
 import type { CheckboxState } from './Checkbox.types.js';
 
@@ -93,13 +94,13 @@ const useStyles = makeStyles({
     },
   },
   indicator: {
-    width: '16px',
-    height: '16px',
-    marginBlock: tokens.spacingS,
+    width: tokens.iconSizeSmall,
+    height: tokens.iconSizeSmall,
+    marginBlock: `calc((${tokens.controlHeightMedium} - ${tokens.iconSizeSmall}) / 2)`,
     color: tokens.colorNeutralForegroundOnBrand,
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
-    borderRadius: '5px',
+    borderRadius: tokens.borderRadiusXSmall,
     cornerShape: tokens.cornerShapeSmooth,
     '& > svg': {
       position: 'absolute',
@@ -108,15 +109,16 @@ const useStyles = makeStyles({
       height: 'calc(100% + 2px)',
       opacity: 0,
       transform: 'scale(0.6)',
-      transitionProperty: 'opacity, transform',
-      transitionDuration: tokens.durationFast,
-      transitionTimingFunction: tokens.curveDecelerate,
-      '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+      ...createTransitionStyle('opacity, transform', 'appear'),
     },
   },
 
   inputLarge: { width: '28px' },
-  indicatorLarge: { width: '20px', height: '20px', marginBlock: tokens.spacingMNudge },
+  indicatorLarge: {
+    width: tokens.iconSizeMedium,
+    height: tokens.iconSizeMedium,
+    marginBlock: `calc((${tokens.controlHeightLarge} - ${tokens.iconSizeMedium}) / 2)`,
+  },
 });
 
 /** Returns the state with the class names of the Alpzen design added. */

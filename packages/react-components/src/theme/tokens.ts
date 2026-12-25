@@ -1,12 +1,10 @@
 import { alpzenLightTheme } from './createTheme.js';
+import { cssVariable, cssVariableName } from './cssVariable.js';
 import type { PartialTheme, Theme } from './types.js';
-
-/** The prefix avoids collisions with other libraries, for example Fluent UI. */
-const cssVariableName = (token: string) => `--alp-${token}`;
 
 const createTokens = () =>
   Object.fromEntries(
-    Object.keys(alpzenLightTheme).map((token) => [token, `var(${cssVariableName(token)})`]),
+    Object.keys(alpzenLightTheme).map((token) => [token, cssVariable(token)]),
   ) as Record<keyof Theme, string>;
 
 /** References to the theme's CSS variables, for use in `makeStyles`. */

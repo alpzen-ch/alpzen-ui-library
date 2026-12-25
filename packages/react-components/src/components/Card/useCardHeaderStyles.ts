@@ -1,7 +1,7 @@
 'use client';
 
 import { makeStyles, mergeClasses } from '@griffel/react';
-import { tokens } from '../../theme/index.js';
+import { tokens, typography } from '../../theme/index.js';
 import type { CardHeaderState } from './Card.types.js';
 
 export const cardHeaderClassNames = {
@@ -29,10 +29,7 @@ const useStyles = makeStyles({
     gridColumnStart: '2',
     margin: 0,
     color: tokens.colorNeutralForeground1,
-    fontSize: tokens.fontSizeBase400,
-    lineHeight: tokens.lineHeightBase400,
-    fontWeight: tokens.fontWeightSemibold,
-    letterSpacing: '-0.01em',
+    ...typography.subtitle,
   },
   description: { gridColumnStart: '2', color: tokens.colorNeutralForeground3 },
   action: {

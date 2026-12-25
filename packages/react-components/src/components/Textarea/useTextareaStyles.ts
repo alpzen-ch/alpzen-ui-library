@@ -26,18 +26,22 @@ const useStyles = makeStyles({
     cursor: 'not-allowed',
     '::placeholder': { color: tokens.colorNeutralForegroundDisabled },
   },
+  // The first line is at the same height as in an `Input`.
   small: {
-    padding: `${tokens.spacingXS} ${tokens.spacingS}`,
+    paddingBlock: `calc((${tokens.controlHeightSmall} - ${tokens.lineHeightBase200}) / 2 - 1px)`,
+    paddingInline: tokens.fieldPaddingSmall,
     fontSize: tokens.fontSizeBase200,
     lineHeight: tokens.lineHeightBase200,
   },
   medium: {
-    padding: `${tokens.spacingSNudge} ${tokens.spacingMNudge}`,
+    paddingBlock: `calc((${tokens.controlHeightMedium} - ${tokens.lineHeightBase300}) / 2 - 1px)`,
+    paddingInline: tokens.fieldPaddingMedium,
     fontSize: tokens.fontSizeBase300,
     lineHeight: tokens.lineHeightBase300,
   },
   large: {
-    padding: `${tokens.spacingS} ${tokens.spacingM}`,
+    paddingBlock: `calc((${tokens.controlHeightLarge} - ${tokens.lineHeightBase400}) / 2 - 1px)`,
+    paddingInline: tokens.fieldPaddingLarge,
     fontSize: tokens.fontSizeBase400,
     lineHeight: tokens.lineHeightBase400,
   },

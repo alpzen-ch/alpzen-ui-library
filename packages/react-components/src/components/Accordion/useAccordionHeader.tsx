@@ -3,14 +3,9 @@
 import { useContext } from 'react';
 import type { MouseEvent, Ref } from 'react';
 import { slot } from '../../utilities/index.js';
+import { Icon } from '../shared/Icon.js';
 import type { AccordionHeaderProps, AccordionHeaderState } from './Accordion.types.js';
 import { AccordionContext, AccordionItemContext } from './AccordionContext.js';
-
-const chevron = (
-  <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor">
-    <path d="m4 6 4 4 4-4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 /** Behavior and accessibility of the accordion header, without styles. */
 export const useAccordionHeader = (
@@ -43,7 +38,7 @@ export const useAccordionHeader = (
     expandIcon: slot.optional(expandIcon, {
       elementType: 'span',
       renderByDefault: true,
-      defaultProps: { 'aria-hidden': true, children: chevron },
+      defaultProps: { 'aria-hidden': true, children: <Icon name="chevronDown" /> },
     }),
   };
 };

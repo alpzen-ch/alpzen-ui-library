@@ -36,6 +36,12 @@ Build forms with `Field`, which connects label, help and error message with the 
 </Field>
 ```
 
+Choose how dense the interface is, for a whole app or a part of it:
+
+```tsx
+<AlpzenProvider theme={alpzenDarkTheme} density="compact">
+```
+
 Use your own brand with `createLightTheme(brand)` and `createDarkTheme(brand)`, where `brand` is a
 ramp of 16 colors from dark to light. Nested providers accept a partial theme.
 
@@ -49,6 +55,12 @@ Requires Node.js 24.15 or newer.
 npm install
 npm start       # Storybook on http://localhost:6006
 npm test
+
+# Browser tests: clicks, accessibility and screenshots of every story
+npx playwright install chromium
+npm run build:storybook
+npm run test:browser
+npm run test:browser:update   # accept intended visual changes
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and

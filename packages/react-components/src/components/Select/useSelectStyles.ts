@@ -11,11 +11,13 @@ export const selectClassNames = {
   icon: 'alp-Select__icon',
 };
 
+const iconSpace = `calc(${tokens.iconSizeSmall} + 2 * ${tokens.spacingS})`;
+
 const useStyles = makeStyles({
   root: { position: 'relative' },
-  rootSmall: { height: '24px' },
-  rootMedium: { height: '32px' },
-  rootLarge: { height: '40px' },
+  rootSmall: { height: tokens.controlHeightSmall },
+  rootMedium: { height: tokens.controlHeightMedium },
+  rootLarge: { height: tokens.controlHeightLarge },
 
   select: {
     appearance: 'none',
@@ -44,20 +46,20 @@ const useStyles = makeStyles({
   // The space at the end is for the icon.
   small: {
     paddingBlock: 0,
-    paddingInlineStart: tokens.spacingS,
-    paddingInlineEnd: '24px',
+    paddingInlineStart: tokens.fieldPaddingSmall,
+    paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase200,
   },
   medium: {
     paddingBlock: 0,
-    paddingInlineStart: tokens.spacingMNudge,
-    paddingInlineEnd: '32px',
+    paddingInlineStart: tokens.fieldPaddingMedium,
+    paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase300,
   },
   large: {
     paddingBlock: 0,
-    paddingInlineStart: tokens.spacingM,
-    paddingInlineEnd: '36px',
+    paddingInlineStart: tokens.fieldPaddingLarge,
+    paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase400,
   },
   icon: {
@@ -65,10 +67,9 @@ const useStyles = makeStyles({
     insetInlineEnd: tokens.spacingS,
     display: 'inline-flex',
     pointerEvents: 'none',
-    fontSize: '16px',
+    fontSize: tokens.iconSizeSmall,
     color: tokens.colorNeutralForeground3,
   },
-  iconSmall: { insetInlineEnd: tokens.spacingSNudge, fontSize: '14px' },
   iconDisabled: { color: 'inherit' },
 });
 
@@ -106,7 +107,6 @@ export const useSelectStyles = (state: SelectState): SelectState => {
       className: mergeClasses(
         selectClassNames.icon,
         styles.icon,
-        size === 'small' && styles.iconSmall,
         disabled && styles.iconDisabled,
         icon.className,
       ),

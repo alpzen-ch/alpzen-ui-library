@@ -2,7 +2,11 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
-import { createFocusOutlineStyle, createHoverStyle } from '../../utilities/index.js';
+import {
+  createFocusOutlineStyle,
+  createHoverStyle,
+  createTransitionStyle,
+} from '../../utilities/index.js';
 import type { AccordionHeaderState } from './Accordion.types.js';
 
 export const accordionHeaderClassNames = {
@@ -25,7 +29,7 @@ const useStyles = makeStyles({
     gap: tokens.spacingS,
     boxSizing: 'border-box',
     width: '100%',
-    minHeight: '44px',
+    minHeight: tokens.rowHeightMedium,
     margin: 0,
     paddingBlock: tokens.spacingS,
     paddingInline: tokens.spacingM,
@@ -40,9 +44,7 @@ const useStyles = makeStyles({
     borderRadius: tokens.borderRadiusMedium,
     cornerShape: tokens.cornerShapeSmooth,
     ...shorthands.borderStyle('none'),
-    transitionProperty: 'background-color',
-    transitionDuration: tokens.durationFast,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color'),
     ...createHoverStyle({ backgroundColor: tokens.colorSubtleBackgroundHover }),
     ':active': {
       backgroundColor: tokens.colorSubtleBackgroundPressed,
@@ -51,25 +53,28 @@ const useStyles = makeStyles({
   },
   focus: createFocusOutlineStyle(),
   focusInside: { ':focus-visible': { outlineOffset: '-2px' } },
-  // Same corners as the card around it, minus its border.
-  buttonCards: { minHeight: '48px', paddingInline: tokens.spacingL, borderRadius: '11px' },
+  // Covers the transparent border of the card, so that the hover color reaches its edge.
+  buttonCards: {
+    width: 'calc(100% + 2px)',
+    minHeight: `calc(${tokens.rowHeightMedium} + 6px)`,
+    margin: '-1px',
+    paddingInline: `calc(${tokens.spacingL} + 1px)`,
+    borderRadius: tokens.borderRadiusLarge,
+  },
   buttonDisabled: {
     cursor: 'not-allowed',
     color: tokens.colorNeutralForegroundDisabled,
     ...createHoverStyle({ backgroundColor: 'transparent' }),
     ':active': { backgroundColor: 'transparent' },
   },
-  icon: { display: 'inline-flex', flexShrink: 0, fontSize: '18px' },
+  icon: { display: 'inline-flex', flexShrink: 0, fontSize: tokens.iconSizeMedium },
   iconColor: { color: tokens.colorNeutralForeground3 },
   expandIcon: {
     display: 'inline-flex',
     flexShrink: 0,
     marginInlineStart: 'auto',
-    fontSize: '16px',
-    transitionProperty: 'transform',
-    transitionDuration: tokens.durationSlow,
-    transitionTimingFunction: tokens.curveDecelerate,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    fontSize: tokens.iconSizeSmall,
+    ...createTransitionStyle('transform', 'expand'),
   },
   expandIconOpen: { transform: 'rotate(180deg)' },
 });

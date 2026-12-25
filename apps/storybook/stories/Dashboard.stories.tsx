@@ -16,6 +16,7 @@ import {
   TableHeaderCell,
   TableRow,
   tokens,
+  typography,
 } from '@alpzen/react-components';
 import type { SortDirection } from '@alpzen/react-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -128,20 +129,22 @@ const useStyles = makeStyles({
     display: 'flex',
     alignItems: 'center',
     gap: tokens.spacingS,
-    padding: `${tokens.spacingSNudge} ${tokens.spacingS}`,
+    minHeight: tokens.controlHeightMedium,
+    boxSizing: 'border-box',
+    paddingInline: tokens.spacingS,
     color: tokens.colorNeutralForeground2,
     textDecorationLine: 'none',
     borderRadius: tokens.borderRadiusMedium,
     cornerShape: tokens.cornerShapeSmooth,
     ...createHoverStyle({ backgroundColor: tokens.colorSubtleBackgroundHover }),
     ':active': { backgroundColor: tokens.colorSubtleBackgroundPressed },
-    '& > svg': { fontSize: '18px' },
+    '& > svg': { fontSize: tokens.iconSizeMedium },
   },
   navItemCurrent: {
     color: tokens.colorNeutralForeground1,
     fontWeight: tokens.fontWeightMedium,
     backgroundColor: tokens.colorNeutralBackgroundControl,
-    boxShadow: tokens.shadow4,
+    boxShadow: tokens.elevationControl,
     ...createHoverStyle({ backgroundColor: tokens.colorNeutralBackgroundControl }),
     ':active': { backgroundColor: tokens.colorNeutralBackgroundControl },
   },
@@ -158,10 +161,7 @@ const useStyles = makeStyles({
   title: {
     margin: 0,
     marginInlineEnd: 'auto',
-    fontSize: tokens.fontSizeBase600,
-    lineHeight: tokens.lineHeightBase600,
-    fontWeight: tokens.fontWeightSemibold,
-    letterSpacing: '-0.02em',
+    ...typography.pageTitle,
   },
   kpis: {
     display: 'grid',
@@ -177,10 +177,7 @@ const useStyles = makeStyles({
   muted: { color: tokens.colorNeutralForeground3 },
   value: {
     marginBlock: tokens.spacingXS,
-    fontSize: tokens.fontSizeHero700,
-    lineHeight: tokens.lineHeightHero700,
-    fontWeight: tokens.fontWeightSemibold,
-    letterSpacing: '-0.02em',
+    ...typography.figure,
   },
   chart: {
     position: 'relative',
@@ -215,7 +212,8 @@ const useStyles = makeStyles({
     lineHeight: tokens.lineHeightBase200,
     backgroundColor: tokens.colorNeutralBackgroundFloating,
     borderRadius: tokens.borderRadiusMedium,
-    boxShadow: tokens.shadow16,
+    backgroundImage: tokens.gradientFloating,
+    boxShadow: tokens.elevationDropdown,
     ...shorthands.border(tokens.strokeWidthThin, 'solid', tokens.colorNeutralStroke2),
   },
   months: { display: 'flex', marginTop: tokens.spacingXS, fontSize: tokens.fontSizeBase200 },
@@ -431,3 +429,7 @@ const meta = { title: 'Examples/SaaS Dashboard', component: Dashboard } satisfie
 export default meta;
 
 export const Overview: StoryObj<typeof meta> = {};
+
+export const Compact: StoryObj<typeof meta> = { globals: { density: 'compact' } };
+
+export const Spacious: StoryObj<typeof meta> = { globals: { density: 'spacious' } };

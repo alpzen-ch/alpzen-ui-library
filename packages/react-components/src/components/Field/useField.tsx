@@ -3,8 +3,8 @@
 import { isValidElement, useId, useMemo } from 'react';
 import type { Ref } from 'react';
 import { slot } from '../../utilities/index.js';
+import { Icon } from '../shared/Icon.js';
 import type { FieldContextValue, FieldProps, FieldState } from './Field.types.js';
-import { ValidationIcon } from './validationIcons.js';
 
 /** Behavior of the field, without styles. */
 export const useField = (
@@ -65,7 +65,7 @@ export const useField = (
         ? slot.optional(validationIcon, {
             elementType: 'span',
             renderByDefault: true,
-            defaultProps: { children: <ValidationIcon state={validationState} /> },
+            defaultProps: { children: <Icon name={validationState} /> },
           })
         : undefined,
     control:

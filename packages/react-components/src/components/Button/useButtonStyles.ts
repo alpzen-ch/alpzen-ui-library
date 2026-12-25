@@ -6,6 +6,7 @@ import {
   createFocusOutlineStyle,
   createHoverStyle,
   createPressStyle,
+  createTransitionStyle,
 } from '../../utilities/index.js';
 import type { ButtonState } from './Button.types.js';
 
@@ -27,10 +28,7 @@ const useRootStyles = makeStyles({
     fontWeight: tokens.fontWeightMedium,
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
-    transitionProperty: 'background-color, border-color, color, transform',
-    transitionDuration: tokens.durationFast,
-    transitionTimingFunction: tokens.curveEasyEase,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, border-color, color, transform'),
   },
   focus: createFocusOutlineStyle(),
   press: createPressStyle(),
@@ -78,22 +76,22 @@ const useRootStyles = makeStyles({
   },
 
   small: {
-    minHeight: '24px',
-    padding: `0 ${tokens.spacingS}`,
+    minHeight: tokens.controlHeightSmall,
+    padding: `0 ${tokens.controlPaddingSmall}`,
     gap: tokens.spacingXS,
     fontSize: tokens.fontSizeBase200,
     lineHeight: tokens.lineHeightBase200,
   },
   medium: {
-    minHeight: '32px',
-    padding: `${tokens.spacingXS} ${tokens.spacingM}`,
+    minHeight: tokens.controlHeightMedium,
+    padding: `0 ${tokens.controlPaddingMedium}`,
     gap: tokens.spacingSNudge,
     fontSize: tokens.fontSizeBase300,
     lineHeight: tokens.lineHeightBase300,
   },
   large: {
-    minHeight: '40px',
-    padding: `${tokens.spacingS} ${tokens.spacingL}`,
+    minHeight: tokens.controlHeightLarge,
+    padding: `0 ${tokens.controlPaddingLarge}`,
     gap: tokens.spacingSNudge,
     fontSize: tokens.fontSizeBase400,
     lineHeight: tokens.lineHeightBase400,
@@ -106,9 +104,21 @@ const useRootStyles = makeStyles({
   circular: { borderRadius: tokens.borderRadiusCircular },
   square: { borderRadius: tokens.borderRadiusNone },
 
-  iconOnlySmall: { minWidth: '24px', maxWidth: '24px', padding: 0 },
-  iconOnlyMedium: { minWidth: '32px', maxWidth: '32px', padding: 0 },
-  iconOnlyLarge: { minWidth: '40px', maxWidth: '40px', padding: 0 },
+  iconOnlySmall: {
+    minWidth: tokens.controlHeightSmall,
+    maxWidth: tokens.controlHeightSmall,
+    padding: 0,
+  },
+  iconOnlyMedium: {
+    minWidth: tokens.controlHeightMedium,
+    maxWidth: tokens.controlHeightMedium,
+    padding: 0,
+  },
+  iconOnlyLarge: {
+    minWidth: tokens.controlHeightLarge,
+    maxWidth: tokens.controlHeightLarge,
+    padding: 0,
+  },
 });
 
 const disabledColorsFilled = {
@@ -152,9 +162,24 @@ const useDisabledStyles = makeStyles({
 
 const useIconStyles = makeStyles({
   base: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  small: { fontSize: '16px', width: '16px', height: '16px' },
-  medium: { fontSize: '20px', width: '20px', height: '20px' },
-  large: { fontSize: '24px', width: '24px', height: '24px' },
+  small: {
+    fontSize: tokens.iconSizeSmall,
+    width: tokens.iconSizeSmall,
+    height: tokens.iconSizeSmall,
+  },
+  medium: {
+    fontSize: tokens.iconSizeMedium,
+    width: tokens.iconSizeMedium,
+    height: tokens.iconSizeMedium,
+  },
+  large: {
+    fontSize: tokens.iconSizeLarge,
+    width: tokens.iconSizeLarge,
+    height: tokens.iconSizeLarge,
+  },
+  // Icons have space of their own, so the same padding would look wider on their side.
+  before: { marginInlineStart: '-2px' },
+  after: { marginInlineEnd: '-2px' },
 });
 
 const iconOnlyStyle = {
@@ -176,7 +201,7 @@ export const useButtonStyles = (state: ButtonState): ButtonState => {
   const root = useRootStyles();
   const disabled = useDisabledStyles();
   const icon = useIconStyles();
-  const { appearance, size, shape, iconOnly } = state;
+  const { appearance, size, shape, iconOnly, iconPosition } = state;
   const isDisabled = state.disabled || state.disabledFocusable;
 
   return {
@@ -199,7 +224,13 @@ export const useButtonStyles = (state: ButtonState): ButtonState => {
     },
     icon: state.icon && {
       ...state.icon,
-      className: mergeClasses(buttonClassNames.icon, icon.base, icon[size], state.icon.className),
+      className: mergeClasses(
+        buttonClassNames.icon,
+        icon.base,
+        icon[size],
+        !iconOnly && icon[iconPosition],
+        state.icon.className,
+      ),
     },
   };
 };

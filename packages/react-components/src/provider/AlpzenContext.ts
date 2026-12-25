@@ -2,10 +2,12 @@
 
 import { createContext, useContext } from 'react';
 import { alpzenLightTheme } from '../theme/index.js';
-import type { Theme } from '../theme/index.js';
+import type { Density, Theme } from '../theme/index.js';
 
 export interface AlpzenContextValue {
   theme: Theme;
+  /** Undefined when no provider sets it. */
+  density?: Density | undefined;
   dir: 'ltr' | 'rtl';
 }
 

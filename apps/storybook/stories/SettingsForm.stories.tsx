@@ -134,3 +134,7 @@ const meta = { title: 'Examples/Settings form', component: SettingsForm } satisf
 export default meta;
 
 export const Overview: StoryObj<typeof meta> = {};
+
+export const Compact: StoryObj<typeof meta> = { globals: { density: 'compact' } };
+
+export const Spacious: StoryObj<typeof meta> = { globals: { density: 'spacious' } };

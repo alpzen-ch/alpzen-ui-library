@@ -3,36 +3,42 @@ import type { BrandVariants } from './types.js';
 export const lightColors = (brand: BrandVariants) => ({
   colorScheme: 'light',
 
-  colorNeutralForeground1: '#1a1a1c',
-  colorNeutralForeground2: '#404044',
-  colorNeutralForeground3: '#616166',
-  colorNeutralForegroundDisabled: '#aeaeb2',
+  colorNeutralForeground1: '#1c222c',
+  colorNeutralForeground2: '#3b4352',
+  colorNeutralForeground3: '#5a6373',
+  colorNeutralForegroundDisabled: '#a8afbb',
   colorNeutralForegroundOnBrand: '#ffffff',
 
   colorNeutralBackground1: '#ffffff',
-  colorNeutralBackground1Hover: '#f6f6f6',
-  colorNeutralBackground1Pressed: '#e9e9ea',
-  colorNeutralBackground1Selected: '#efeff0',
-  colorNeutralBackground2: '#f7f8f8',
-  colorNeutralBackground3: '#f1f2f2',
-  colorNeutralBackgroundDisabled: '#f1f1f1',
+  colorNeutralBackground1Hover: '#f5f7fa',
+  colorNeutralBackground1Pressed: '#e7ebf1',
+  colorNeutralBackground1Selected: '#edf1f6',
+  colorNeutralBackground2: '#f4f7fa',
+  colorNeutralBackground3: '#edf1f6',
+  colorNeutralBackgroundDisabled: '#eff2f6',
 
   // Surfaces above a card: closer to the light, so they are lighter in the dark theme.
   colorNeutralBackgroundControl: '#ffffff',
   colorNeutralBackgroundFloating: '#ffffff',
+  /** Area inside a card. Translucent, so that it also works when nested again. */
+  colorNeutralBackgroundNested: 'rgb(31 52 92 / 0.055)',
+  /** Track of a switch. */
+  colorNeutralTrack: '#838c9b',
+  colorNeutralTrackHover: '#747d8c',
+  colorNeutralTrackPressed: '#636d7d',
 
   // Translucent, so that they work on every surface.
   colorSubtleBackground: 'transparent',
-  colorSubtleBackgroundHover: 'rgb(18 18 22 / 0.05)',
-  colorSubtleBackgroundPressed: 'rgb(18 18 22 / 0.10)',
+  colorSubtleBackgroundHover: 'rgb(31 52 92 / 0.06)',
+  colorSubtleBackgroundPressed: 'rgb(31 52 92 / 0.11)',
 
-  colorNeutralStroke1: 'rgb(18 18 22 / 0.12)',
-  colorNeutralStroke1Hover: 'rgb(18 18 22 / 0.22)',
-  colorNeutralStroke1Pressed: 'rgb(18 18 22 / 0.28)',
-  colorNeutralStroke2: 'rgb(18 18 22 / 0.07)',
-  colorNeutralStrokeAccessible: '#6b6b70',
-  colorNeutralStrokeControl: '#8c8c91',
-  colorNeutralStrokeDisabled: 'rgb(18 18 22 / 0.08)',
+  colorNeutralStroke1: 'rgb(31 52 92 / 0.15)',
+  colorNeutralStroke1Hover: 'rgb(31 52 92 / 0.25)',
+  colorNeutralStroke1Pressed: 'rgb(31 52 92 / 0.32)',
+  colorNeutralStroke2: 'rgb(31 52 92 / 0.09)',
+  colorNeutralStrokeAccessible: '#636d7d',
+  colorNeutralStrokeControl: '#838c9b',
+  colorNeutralStrokeDisabled: 'rgb(31 52 92 / 0.09)',
 
   colorBrandForeground1: brand[80],
   colorBrandForeground1Hover: brand[70],
@@ -44,7 +50,7 @@ export const lightColors = (brand: BrandVariants) => ({
   colorBrandBackgroundSubtle: brand[160],
   colorBrandBackgroundSubtleHover: brand[150],
   colorBrandBackgroundSubtlePressed: brand[140],
-  colorBrandStroke1: brand[80],
+  colorBrandStroke1: brand[90],
   colorBrandStrokeSubtle: brand[130],
 
   colorSuccessForeground: '#0e6b36',
@@ -59,41 +65,41 @@ export const lightColors = (brand: BrandVariants) => ({
 
   colorStrokeFocus: brand[80],
 
-  // One light source, in front of and slightly above the screen: floating
-  // surfaces catch it, and shadows fall softly downwards. Each shadow layers contact, key and ambient shadow.
-  shadow2: '0 1px 2px rgb(18 18 22 / 0.02), 0 8px 28px rgb(18 18 22 / 0.05)',
-  shadow4:
-    '0 1px 1px rgb(18 18 22 / 0.04), 0 2px 4px -1px rgb(18 18 22 / 0.06), 0 4px 10px -2px rgb(18 18 22 / 0.06)',
-  shadow8:
-    '0 1px 1px rgb(18 18 22 / 0.04), 0 4px 8px -2px rgb(18 18 22 / 0.05), 0 12px 32px rgb(18 18 22 / 0.09)',
-  shadow16:
-    '0 1px 2px rgb(18 18 22 / 0.04), 0 8px 16px -4px rgb(18 18 22 / 0.08), 0 16px 36px -8px rgb(18 18 22 / 0.13)',
-  shadow28:
-    '0 1px 2px rgb(18 18 22 / 0.04), 0 12px 24px -6px rgb(18 18 22 / 0.09), 0 28px 56px -12px rgb(18 18 22 / 0.18)',
-  shadow64:
-    '0 2px 4px rgb(18 18 22 / 0.04), 0 24px 40px -12px rgb(18 18 22 / 0.11), 0 56px 96px -20px rgb(18 18 22 / 0.24)',
+  /** Faint light on menus and dialogs. Not for cards and buttons. */
+  gradientFloating: 'linear-gradient(180deg, rgb(31 52 92 / 0) 0%, rgb(31 52 92 / 0.02) 100%)',
+
+  lightShadowColor: '31 52 92',
+  lightShadowStrength: '1',
+  /** Opacity of the lit upper edge of a surface. */
+  lightHighlightStrength: '0',
 });
 
 export const darkColors = (brand: BrandVariants): ReturnType<typeof lightColors> => ({
   colorScheme: 'dark',
 
-  colorNeutralForeground1: '#fafafa',
-  colorNeutralForeground2: '#d6d6d8',
-  colorNeutralForeground3: '#a9a9ae',
-  colorNeutralForegroundDisabled: '#5f5f64',
+  colorNeutralForeground1: '#f5f7fa',
+  colorNeutralForeground2: '#cfd5df',
+  colorNeutralForeground3: '#a1a9b7',
+  colorNeutralForegroundDisabled: '#5b6371',
   colorNeutralForegroundOnBrand: '#ffffff',
 
-  colorNeutralBackground1: '#1c1c1e',
-  colorNeutralBackground1Hover: '#262628',
-  colorNeutralBackground1Pressed: '#161617',
-  colorNeutralBackground1Selected: '#2b2b2e',
-  colorNeutralBackground2: '#0f1011',
-  colorNeutralBackground3: '#0b0c0c',
-  colorNeutralBackgroundDisabled: '#1a1a1b',
+  colorNeutralBackground1: '#1a1d23',
+  colorNeutralBackground1Hover: '#23272f',
+  colorNeutralBackground1Pressed: '#15171c',
+  colorNeutralBackground1Selected: '#292e37',
+  colorNeutralBackground2: '#101216',
+  colorNeutralBackground3: '#0b0d10',
+  colorNeutralBackgroundDisabled: '#1f2229',
 
   // Surfaces above a card: closer to the light, so they are lighter in the dark theme.
-  colorNeutralBackgroundControl: '#2a2a2d',
-  colorNeutralBackgroundFloating: '#29292c',
+  colorNeutralBackgroundControl: '#363c47',
+  colorNeutralBackgroundFloating: '#242831',
+  /** Area inside a card. Translucent, so that it also works when nested again. */
+  colorNeutralBackgroundNested: 'rgb(0 0 0 / 0.24)',
+  /** Track of a switch. */
+  colorNeutralTrack: '#737b8a',
+  colorNeutralTrackHover: '#818998',
+  colorNeutralTrackPressed: '#8f97a5',
 
   // Translucent, so that they work on every surface.
   colorSubtleBackground: 'transparent',
@@ -104,8 +110,8 @@ export const darkColors = (brand: BrandVariants): ReturnType<typeof lightColors>
   colorNeutralStroke1Hover: 'rgb(255 255 255 / 0.24)',
   colorNeutralStroke1Pressed: 'rgb(255 255 255 / 0.20)',
   colorNeutralStroke2: 'rgb(255 255 255 / 0.08)',
-  colorNeutralStrokeAccessible: '#a9a9ae',
-  colorNeutralStrokeControl: '#75757a',
+  colorNeutralStrokeAccessible: '#a1a9b7',
+  colorNeutralStrokeControl: '#737b8a',
   colorNeutralStrokeDisabled: 'rgb(255 255 255 / 0.08)',
 
   colorBrandForeground1: brand[110],
@@ -133,18 +139,12 @@ export const darkColors = (brand: BrandVariants): ReturnType<typeof lightColors>
 
   colorStrokeFocus: brand[110],
 
-  // One light source, in front of and slightly above the screen: floating
-  // surfaces catch it, and shadows fall softly downwards. Each shadow layers contact, key and ambient shadow.
-  // Cards stand out by their lighter surface instead.
-  shadow2: '0 0 0 transparent',
-  shadow4:
-    '0 1px 1px rgb(0 0 0 / 0.18), 0 2px 4px -1px rgb(0 0 0 / 0.27), 0 4px 10px -2px rgb(0 0 0 / 0.27)',
-  shadow8:
-    '0 1px 1px rgb(0 0 0 / 0.18), 0 4px 8px -2px rgb(0 0 0 / 0.32), 0 8px 20px -4px rgb(0 0 0 / 0.40)',
-  shadow16:
-    'inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.18), 0 8px 16px -4px rgb(0 0 0 / 0.36), 0 16px 36px -8px rgb(0 0 0 / 0.58)',
-  shadow28:
-    'inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(0 0 0 / 0.18), 0 12px 24px -6px rgb(0 0 0 / 0.40), 0 28px 56px -12px rgb(0 0 0 / 0.80)',
-  shadow64:
-    'inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.18), 0 24px 40px -12px rgb(0 0 0 / 0.49), 0 56px 96px -20px rgb(0 0 0 / 0.80)',
+  /** Faint light on menus and dialogs. Not for cards and buttons. */
+  gradientFloating:
+    'linear-gradient(180deg, rgb(255 255 255 / 0.03) 0%, rgb(255 255 255 / 0) 100%)',
+
+  lightShadowColor: '0 0 0',
+  lightShadowStrength: '4',
+  /** Opacity of the lit upper edge of a surface. */
+  lightHighlightStrength: '0.045',
 });

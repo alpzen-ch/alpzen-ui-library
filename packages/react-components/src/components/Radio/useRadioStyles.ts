@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 import { useChoiceStyles } from '../shared/useChoiceStyles.js';
 import type { RadioState } from './Radio.types.js';
 
@@ -68,9 +69,9 @@ const useStyles = makeStyles({
     },
   },
   indicator: {
-    width: '16px',
-    height: '16px',
-    marginBlock: tokens.spacingS,
+    width: tokens.iconSizeSmall,
+    height: tokens.iconSizeSmall,
+    marginBlock: `calc((${tokens.controlHeightMedium} - ${tokens.iconSizeSmall}) / 2)`,
     color: tokens.colorNeutralForegroundOnBrand,
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
@@ -82,18 +83,15 @@ const useStyles = makeStyles({
       borderRadius: tokens.borderRadiusCircular,
       backgroundColor: 'currentColor',
       transform: 'scale(0)',
-      transitionProperty: 'transform',
-      transitionDuration: tokens.durationFast,
-      transitionTimingFunction: tokens.curveDecelerate,
-      '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+      ...createTransitionStyle('transform', 'appear'),
     },
   },
 
   inputLarge: { width: '28px' },
   indicatorLarge: {
-    width: '20px',
-    height: '20px',
-    marginBlock: tokens.spacingMNudge,
+    width: tokens.iconSizeMedium,
+    height: tokens.iconSizeMedium,
+    marginBlock: `calc((${tokens.controlHeightLarge} - ${tokens.iconSizeMedium}) / 2)`,
     '::after': { inset: '5px' },
   },
 });
