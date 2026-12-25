@@ -15,33 +15,45 @@ has its own folder in `packages/react-components/src/components`:
 
 Components without slots, such as `TableCell`, can live in a single file.
 
-Add a story in `apps/storybook/stories`.
+Add a story in `apps/storybook/stories`. Every story is also a browser test: it is checked with axe and
+compared with a screenshot in light and dark.
 
 ## Visual style
 
-Soft and flat: surfaces and spacing separate things, not lines. Only what floats looks lit, by one
-light in front of and slightly above the screen.
+Soft and flat: surfaces and spacing separate things, not lines. Only what floats looks lit. All
+visual decisions are tokens, and ESLint reports fixed colors, sizes and shadows in components.
 
+- **Light:** one source, in front of and slightly above the screen. A theme sets it with
+  `lightShadowColor`, `lightShadowStrength`, `lightHighlightStrength`, `lightOffsetX` and
+  `lightOffsetY`. All shadows follow.
+- **Elevation:** use the token that says what something is: `elevationSunken` (tracks, nested areas),
+  `elevationFlat`, `elevationCard`, `elevationControl` (selected segment, thumb), `elevationRaised`
+  (hovered or open card), `elevationDropdown`, `elevationPopover`, `elevationDialog`. Never use
+  `shadow2` to `shadow64` directly.
+- **Surfaces:** from back to front: navigation `colorNeutralBackground3`, page
+  `colorNeutralBackground2`, card `colorNeutralBackground1`, floating layer
+  `colorNeutralBackgroundFloating` with `gradientFloating`. Areas inside a card use
+  `colorNeutralBackgroundNested`. In the dark theme, closer surfaces are lighter.
 - **Buttons:** one flat color, without gradient, edge light or shadow. `primary` has the brand color,
   `secondary` a light tint of it. Corners are `rounded` by default, `circular` is a choice per button.
-- **Elevation:** `shadow2` for resting cards, `shadow4` for the selected part of a control, `shadow8`
-  for cards under the pointer, `shadow16` for menus and popovers, `shadow28` and `shadow64` for
-  dialogs. Never write custom shadows.
 - **Borders:** cards have none. Dividers and outlines are thin and translucent
-  (`colorNeutralStroke2`, `colorNeutralStroke1`), so they adapt to the surface below. Lines that are
-  needed to recognize a control, such as the outline of a field or checkbox, use
-  `colorNeutralStrokeControl`. Give surfaces a transparent border, which shows in high contrast mode.
+  (`colorNeutralStroke2`, `colorNeutralStroke1`). Lines that are needed to recognize a control, such
+  as the outline of a field, use `colorNeutralStrokeControl`. Give surfaces a transparent border,
+  which shows in high contrast mode.
 - **Corners:** `borderRadiusMedium` for controls, `borderRadiusLarge` and `borderRadiusXLarge` for
   surfaces, together with `cornerShapeSmooth`. An inner radius is the outer radius minus the padding.
-- **Surfaces:** from back to front: navigation `colorNeutralBackground3`, page
-  `colorNeutralBackground2`, cards `colorNeutralBackground1`, selected parts of
-  controls `colorNeutralBackgroundControl`, menus and dialogs `colorNeutralBackgroundFloating`. In the dark
-  theme each step is lighter, because it is closer to the light.
+- **Density:** take heights and inner spacing from `controlHeight…`, `controlPadding…`,
+  `fieldPadding…`, `rowHeight…`, `surfacePadding…` and `surfaceGap…`. Controls of one size are equally high.
+- **Typography:** spread a role from `typography`, such as `...typography.label`.
+- **Icons:** 16, 20 or 24px (`iconSizeSmall`, `iconSizeMedium`, `iconSizeLarge`) with a 1.5px line.
+  Icons inside components come from `components/shared/Icon.tsx`.
 - **Color:** one primary action per view. Everything else stays neutral.
 - **Hover:** always use `createHoverStyle`, never a plain `:hover`, which would stick on touch devices.
   Things without a fill get `colorSubtleBackgroundHover`.
 - **Press:** `:active` reacts within `durationUltraFast` and fades back slowly. Buttons add
   `createPressStyle`, which also shrinks them slightly. Table rows and fields do not move.
+- **Motion:** use `createTransitionStyle(properties, motion)` with `state`, `appear`, `move` or
+  `expand`. It respects reduced motion.
 - **Structure:** group with spacing first, then a thin line, and only then with another card.
 
 ## Rules
@@ -57,5 +69,12 @@ light in front of and slightly above the screen.
 - **Naming:** reuse `appearance`, `size` and `shape` with the values known from `Button`.
 - **Accessibility:** use native elements where possible, `createFocusOutlineStyle` for focus, and
   the [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) for everything else.
+- **Form controls:** pass the native props through `useFieldControlProps`, so that a surrounding `Field`
+  can label and describe the control. Prefer native inputs and style them with `:checked`, `:enabled` and `:disabled`, so
+  that form reset and `<fieldset disabled>` work. `components/shared` has the frame of text fields
+  and the base of checkbox, radio and switch.
+- **Overlays:** use the native `<dialog>` for modal windows and `usePopover` for everything next to a
+  trigger. Both use the top layer of the browser, so no portal and no `z-index` is needed. Add props
+  to the trigger with `useTriggerElement`.
 - **Client directive:** start files that use hooks, context or `makeStyles` with `'use client'`.
 - **Imports:** relative imports end in `.js`, so that the published types work everywhere.

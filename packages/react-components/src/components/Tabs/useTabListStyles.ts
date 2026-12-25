@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { createTransitionStyle } from '../../utilities/index.js';
 import type { TabListState } from './Tabs.types.js';
 
 export const tabListClassNames = { root: 'alp-TabList', indicator: 'alp-TabList__indicator' };
@@ -22,9 +23,10 @@ const useStyles = makeStyles({
     width: 'max-content',
     maxWidth: '100%',
     gap: tokens.spacingXXS,
-    padding: '3px',
-    backgroundColor: tokens.colorNeutralBackground3,
-    borderRadius: '11px',
+    padding: '2px',
+    backgroundColor: tokens.colorNeutralBackgroundNested,
+    boxShadow: tokens.elevationSunken,
+    borderRadius: tokens.borderRadiusMedium,
     cornerShape: tokens.cornerShapeSmooth,
   },
 
@@ -33,10 +35,7 @@ const useStyles = makeStyles({
     zIndex: -1,
     opacity: 0,
     pointerEvents: 'none',
-    transitionProperty: 'transform, width, height',
-    transitionDuration: tokens.durationSlow,
-    transitionTimingFunction: tokens.curveDecelerate,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('transform, width, height', 'expand'),
   },
   indicatorUnderline: {
     '::after': {
@@ -63,9 +62,9 @@ const useStyles = makeStyles({
   },
   indicatorSegmented: {
     backgroundColor: tokens.colorNeutralBackgroundControl,
-    borderRadius: tokens.borderRadiusMedium,
+    borderRadius: tokens.borderRadiusSmall,
     cornerShape: tokens.cornerShapeSmooth,
-    boxShadow: tokens.shadow4,
+    boxShadow: tokens.elevationControl,
     '@media (forced-colors: active)': { backgroundColor: 'Highlight' },
   },
 });

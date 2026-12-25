@@ -22,11 +22,10 @@ const useRootStyles = makeStyles({
     ...shorthands.borderWidth(tokens.strokeWidthThin),
     ...shorthands.borderStyle('solid'),
   },
-  small: { minHeight: '18px', padding: `0 ${tokens.spacingSNudge}`, gap: tokens.spacingXXS },
-  medium: { minHeight: '22px', padding: `0 ${tokens.spacingS}`, gap: tokens.spacingXS },
+  small: { padding: `0 ${tokens.spacingSNudge}`, gap: tokens.spacingXXS },
+  medium: { padding: `2px ${tokens.spacingS}`, gap: tokens.spacingXS },
   large: {
-    minHeight: '28px',
-    padding: `0 ${tokens.spacingMNudge}`,
+    padding: `3px ${tokens.spacingMNudge}`,
     gap: tokens.spacingXS,
     fontSize: tokens.fontSizeBase300,
     lineHeight: tokens.lineHeightBase300,
@@ -94,7 +93,7 @@ const useFilledStyles = makeStyles({
 
 const useOtherStyles = makeStyles({
   outline: { backgroundColor: 'transparent' },
-  icon: { display: 'inline-flex', flexShrink: 0, fontSize: '12px' },
+  icon: { display: 'inline-flex', flexShrink: 0, fontSize: '1em' },
 });
 
 /** Returns the state with the class names of the Alpzen design added. */

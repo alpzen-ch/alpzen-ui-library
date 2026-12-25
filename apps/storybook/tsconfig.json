@@ -6,5 +6,5 @@
       "@alpzen/react-components": ["../../packages/react-components/src/index.ts"]
     }
   },
-  "include": ["stories", ".storybook/*"]
+  "include": ["stories", ".storybook/*", "tests", "playwright.config.ts"]
 }

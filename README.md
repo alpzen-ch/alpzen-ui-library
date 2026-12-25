@@ -4,7 +4,7 @@ Free and open source React components with the Alpzen design. The API follows th
 Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyles`.
 
 > Status: early development, not published to npm yet. Available: Accordion, Badge,
-> Button, Card, Input, Table, Tabs.
+> Button, Card, Checkbox, Dialog, Field, Input, Menu, Radio, Select, Switch, Table, Tabs, Textarea, Tooltip.
 
 ## Usage
 
@@ -28,6 +28,20 @@ const useStyles = makeStyles({
 });
 ```
 
+Build forms with `Field`, which connects label, help and error message with the control:
+
+```tsx
+<Field label="Email" required validationMessage={error}>
+  <Input type="email" value={email} onChange={(_, data) => setEmail(data.value)} />
+</Field>
+```
+
+Choose how dense the interface is, for a whole app or a part of it:
+
+```tsx
+<AlpzenProvider theme={alpzenDarkTheme} density="compact">
+```
+
 Use your own brand with `createLightTheme(brand)` and `createDarkTheme(brand)`, where `brand` is a
 ramp of 16 colors from dark to light. Nested providers accept a partial theme.
 
@@ -41,6 +55,12 @@ Requires Node.js 24.15 or newer.
 npm install
 npm start       # Storybook on http://localhost:6006
 npm test
+
+# Browser tests: clicks, accessibility and screenshots of every story
+npx playwright install chromium
+npm run build:storybook
+npm run test:browser
+npm run test:browser:update   # accept intended visual changes
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and

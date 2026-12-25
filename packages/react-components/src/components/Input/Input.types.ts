@@ -24,7 +24,7 @@ export interface InputOwnProps {
   onChange?: (event: ChangeEvent<HTMLInputElement>, data: InputOnChangeData) => void;
 }
 
-/** Needs a `<label>` or `aria-label`. Set `aria-invalid` to show an error state. */
+/** Needs a `Field`, `<label>` or `aria-label`. Set `aria-invalid` to show an error state. */
 export type InputProps = InputOwnProps &
   Omit<ComponentPropsWithoutRef<'input'>, keyof InputOwnProps | 'children'>;
 

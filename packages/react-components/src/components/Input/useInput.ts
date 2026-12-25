@@ -2,6 +2,7 @@
 
 import type { ChangeEvent, Ref } from 'react';
 import { slot } from '../../utilities/index.js';
+import { useFieldControlProps } from '../Field/index.js';
 import type { InputProps, InputState } from './Input.types.js';
 
 const span = { elementType: 'span' } as const;
@@ -22,11 +23,12 @@ export const useInput = (
   }: InputProps,
   ref: Ref<HTMLInputElement>,
 ): InputState => {
+  const controlProps = useFieldControlProps(native);
   const resolvedInput = slot.always(input, {
     elementType: 'input',
     defaultProps: {
       type: 'text',
-      ...native,
+      ...controlProps,
       ref,
       onChange:
         onChange &&

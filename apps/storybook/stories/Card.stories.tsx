@@ -53,6 +53,7 @@ export const Appearance: Story = {
     <>
       <Card>Filled</Card>
       <Card appearance="outline">Outline</Card>
+      <Card appearance="sunken">Sunken</Card>
       <Card appearance="subtle">Subtle</Card>
     </>
   ),

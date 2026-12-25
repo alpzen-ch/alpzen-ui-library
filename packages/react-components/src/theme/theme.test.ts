@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { alpzenDarkTheme, alpzenLightTheme, themeToCSSVariables, tokens } from './index.js';
+import {
+  alpzenDarkTheme,
+  alpzenLightTheme,
+  densityTokens,
+  themeToCSSVariables,
+  tokens,
+} from './index.js';
 import type { Theme } from './index.js';
 
 type Rgb = [number, number, number];
@@ -49,6 +55,7 @@ const textPairs: [keyof Theme, keyof Theme][] = [
   ['colorNeutralForeground2', 'colorSubtleBackgroundPressed'],
   ['colorNeutralForeground3', 'colorNeutralBackground1'],
   ['colorNeutralForeground3', 'colorNeutralBackground3'],
+  ['colorNeutralForeground3', 'colorNeutralBackgroundNested'],
   ['colorNeutralForegroundOnBrand', 'colorBrandBackground'],
   ['colorNeutralForegroundOnBrand', 'colorBrandBackgroundHover'],
   ['colorNeutralForegroundOnBrand', 'colorBrandBackgroundPressed'],
@@ -91,6 +98,12 @@ describe.each([
     ).toBeGreaterThanOrEqual(3);
   });
 
+  it('has checked controls with 3:1 contrast', () => {
+    expect(
+      contrast(theme.colorBrandBackground, theme.colorNeutralBackground1),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
   it('has a focus ring with 3:1 contrast', () => {
     expect(contrast(theme.colorStrokeFocus, theme.colorNeutralBackground1)).toBeGreaterThanOrEqual(
       3,
@@ -100,6 +113,16 @@ describe.each([
   it('defines every token', () => {
     expect(Object.keys(theme).sort()).toEqual(Object.keys(tokens).sort());
   });
+});
+
+it('keeps everything clickable at least 24px high in every density', () => {
+  for (const density of Object.values(densityTokens)) {
+    for (const [name, value] of Object.entries(density)) {
+      if (/Height/.test(name)) {
+        expect(parseInt(value), name).toBeGreaterThanOrEqual(24);
+      }
+    }
+  }
 });
 
 it('makes surfaces lighter the higher they are in the dark theme', () => {

@@ -16,7 +16,7 @@ import { AlpzenProvider, alpzenDarkTheme, Button } from '@alpzen/react-component
 
 const ref = createRef<HTMLButtonElement>();
 export const App = () => (
-  <AlpzenProvider theme={alpzenDarkTheme}>
+  <AlpzenProvider theme={alpzenDarkTheme} density="compact">
     <Button ref={ref} appearance="primary" icon={<svg />}>Works</Button>
     <Button as="a" href="/docs">Docs</Button>
     {/* @ts-expect-error href needs as="a" */}
@@ -28,14 +28,19 @@ export const App = () => (
 const server = `
 import { renderToString } from 'react-dom/server';
 import { createElement } from 'react';
-import { AlpzenProvider, Button, createDOMRenderer, RendererProvider, renderToStyleElements } from '@alpzen/react-components';
+import { AlpzenProvider, Button, Dialog, DialogSurface, Menu, MenuItem, MenuPopover, MenuTrigger, createDOMRenderer, RendererProvider, renderToStyleElements } from '@alpzen/react-components';
 
+// React reports problems on the server only as console errors.
+console.error = (...args) => { throw new Error(args.join(' ')); };
 const renderer = createDOMRenderer();
 const html = renderToString(
   createElement(RendererProvider, { renderer },
-    createElement(AlpzenProvider, null, createElement(Button, { appearance: 'primary' }, 'Works'))));
+    createElement(AlpzenProvider, null, createElement(Button, { appearance: 'primary' }, 'Works'),
+      createElement(Dialog, { defaultOpen: true }, createElement(DialogSurface, null, 'Dialog works')),
+      createElement(Menu, { defaultOpen: true }, createElement(MenuTrigger, null, createElement(Button, null, 'Menu')),
+        createElement(MenuPopover, null, createElement(MenuItem, null, 'Item works'))))));
 const css = renderToString(createElement('div', null, renderToStyleElements(renderer)));
-if (!html.includes('>Works</button>') || !css.includes('--alp-colorBrandBackground')) {
+if (!html.includes('Dialog works') || !html.includes('Item works') || !html.includes('>Works</button>') || !css.includes('--alp-colorBrandBackground')) {
   throw new Error('Unexpected server output: ' + html + css);
 }
 `;

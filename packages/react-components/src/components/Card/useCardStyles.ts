@@ -2,7 +2,11 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
-import { createFocusOutlineStyle, createHoverStyle } from '../../utilities/index.js';
+import {
+  createFocusOutlineStyle,
+  createHoverStyle,
+  createTransitionStyle,
+} from '../../utilities/index.js';
 import type { CardState } from './Card.types.js';
 
 export const cardClassNames = { root: 'alp-Card' };
@@ -21,7 +25,7 @@ const useStyles = makeStyles({
 
   filled: {
     backgroundColor: tokens.colorNeutralBackground1,
-    boxShadow: tokens.shadow2,
+    boxShadow: tokens.elevationCard,
     // Only visible in high contrast mode.
     ...shorthands.borderColor('transparent'),
   },
@@ -29,44 +33,46 @@ const useStyles = makeStyles({
     backgroundColor: 'transparent',
     ...shorthands.borderColor(tokens.colorNeutralStroke1),
   },
+  sunken: {
+    backgroundColor: tokens.colorNeutralBackgroundNested,
+    boxShadow: tokens.elevationSunken,
+    ...shorthands.borderColor('transparent'),
+  },
   subtle: {
     backgroundColor: 'transparent',
     ...shorthands.borderColor('transparent'),
   },
 
   small: {
-    padding: tokens.spacingM,
-    gap: tokens.spacingS,
+    padding: tokens.surfacePaddingSmall,
+    gap: tokens.surfaceGapSmall,
     borderRadius: tokens.borderRadiusLarge,
   },
   medium: {
-    padding: tokens.spacingXL,
-    gap: tokens.spacingM,
+    padding: tokens.surfacePaddingMedium,
+    gap: tokens.surfaceGapMedium,
     borderRadius: tokens.borderRadiusXLarge,
   },
   large: {
-    padding: tokens.spacingXXXL,
-    gap: tokens.spacingL,
+    padding: tokens.surfacePaddingLarge,
+    gap: tokens.surfaceGapLarge,
     borderRadius: tokens.borderRadiusXLarge,
   },
 
   interactive: {
     textDecorationLine: 'none',
     cursor: 'pointer',
-    transitionProperty: 'background-color, border-color, box-shadow, transform',
-    transitionDuration: tokens.durationFast,
-    transitionTimingFunction: tokens.curveEasyEase,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
+    ...createTransitionStyle('background-color, border-color, box-shadow, transform'),
   },
   focus: createFocusOutlineStyle(),
   interactiveFilled: {
     ...createHoverStyle({
-      boxShadow: tokens.shadow8,
+      boxShadow: tokens.elevationRaised,
       '@media (prefers-reduced-motion: no-preference)': { transform: 'translateY(-1px)' },
     }),
     ':active': {
       backgroundColor: tokens.colorNeutralBackground1Hover,
-      boxShadow: tokens.shadow2,
+      boxShadow: tokens.elevationCard,
       transitionDuration: tokens.durationUltraFast,
     },
   },

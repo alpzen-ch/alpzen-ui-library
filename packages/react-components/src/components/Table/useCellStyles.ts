@@ -12,11 +12,12 @@ const useStyles = makeStyles({
     borderBottomStyle: 'solid',
     borderBottomColor: tokens.colorNeutralStroke2,
   },
-  small: { height: '32px', padding: `${tokens.spacingXS} ${tokens.spacingS}` },
-  medium: { height: '44px', padding: `${tokens.spacingS} ${tokens.spacingM}` },
+  small: { height: tokens.rowHeightSmall, padding: `${tokens.spacingXS} ${tokens.spacingS}` },
+  medium: { height: tokens.rowHeightMedium, padding: `${tokens.spacingSNudge} ${tokens.spacingM}` },
   start: { textAlign: 'start' },
   center: { textAlign: 'center' },
-  end: { textAlign: 'end', fontVariantNumeric: 'tabular-nums' },
+  // Mostly numbers, which should line up and stay on one line.
+  end: { textAlign: 'end', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' },
 });
 
 /** Styles shared by header and body cells. */
