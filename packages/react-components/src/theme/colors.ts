@@ -65,6 +65,9 @@ export const lightColors = (brand: BrandVariants) => ({
 
   colorStrokeFocus: brand[80],
 
+  /** Behind a dialog. */
+  colorBackdrop: 'rgb(18 26 42 / 0.4)',
+
   /** Faint light on menus and dialogs. Not for cards and buttons. */
   gradientFloating: 'linear-gradient(180deg, rgb(31 52 92 / 0) 0%, rgb(31 52 92 / 0.02) 100%)',
 
@@ -138,6 +141,9 @@ export const darkColors = (brand: BrandVariants): ReturnType<typeof lightColors>
   colorDangerStroke: '#8b3034',
 
   colorStrokeFocus: brand[110],
+
+  /** Behind a dialog. */
+  colorBackdrop: 'rgb(0 0 0 / 0.6)',
 
   /** Faint light on menus and dialogs. Not for cards and buttons. */
   gradientFloating:

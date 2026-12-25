@@ -32,6 +32,7 @@
     "test:package": "node scripts/test-package.mjs"
   },
   "dependencies": {
+    "@floating-ui/react-dom": "^2.1.10",
     "@griffel/react": "^1.7.8"
   },
   "peerDependencies": {

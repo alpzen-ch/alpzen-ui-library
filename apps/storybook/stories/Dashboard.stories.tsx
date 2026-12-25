@@ -5,8 +5,20 @@ import {
   CardHeader,
   createFocusOutlineStyle,
   createHoverStyle,
+  Dialog,
+  DialogActions,
+  DialogBody,
+  DialogContent,
+  DialogSurface,
+  DialogTitle,
+  DialogTrigger,
+  Field,
   Input,
   makeStyles,
+  Menu,
+  MenuItem,
+  MenuPopover,
+  MenuTrigger,
   mergeClasses,
   shorthands,
   Table,
@@ -219,6 +231,7 @@ const useStyles = makeStyles({
   months: { display: 'flex', marginTop: tokens.spacingXS, fontSize: tokens.fontSizeBase200 },
   month: { flex: 1, textAlign: 'center' },
   search: { width: '160px' },
+  fields: { display: 'grid', gap: tokens.spacingL },
   kpi: { gap: 0 },
   details: { marginTop: tokens.spacingM },
 });
@@ -356,6 +369,37 @@ const Invoices = () => {
   );
 };
 
+const NewInvoice = () => (
+  <Dialog>
+    <DialogTrigger>
+      <Button appearance="primary" icon={<Icon name="add" />}>
+        New invoice
+      </Button>
+    </DialogTrigger>
+    <DialogSurface>
+      <DialogBody>
+        <DialogTitle>New invoice</DialogTitle>
+        <DialogContent className={useStyles().fields}>
+          <Field label="Customer" required>
+            <Input />
+          </Field>
+          <Field label="Amount" required>
+            <Input type="number" contentAfter="CHF" />
+          </Field>
+        </DialogContent>
+        <DialogActions>
+          <DialogTrigger>
+            <Button appearance="subtle">Cancel</Button>
+          </DialogTrigger>
+          <DialogTrigger>
+            <Button appearance="primary">Create</Button>
+          </DialogTrigger>
+        </DialogActions>
+      </DialogBody>
+    </DialogSurface>
+  </Dialog>
+);
+
 const Dashboard = () => {
   const styles = useStyles();
   return (
@@ -388,10 +432,16 @@ const Dashboard = () => {
         <header className={styles.header}>
           <h1 className={styles.title}>Overview</h1>
           <Button appearance="subtle">Help</Button>
-          <Button icon={<Icon name="export" />}>Export</Button>
-          <Button appearance="primary" icon={<Icon name="add" />}>
-            New invoice
-          </Button>
+          <Menu positioning="below-end">
+            <MenuTrigger>
+              <Button icon={<Icon name="export" />}>Export</Button>
+            </MenuTrigger>
+            <MenuPopover>
+              <MenuItem secondaryContent=".csv">Spreadsheet</MenuItem>
+              <MenuItem secondaryContent=".pdf">Document</MenuItem>
+            </MenuPopover>
+          </Menu>
+          <NewInvoice />
         </header>
 
         <div className={styles.kpis}>

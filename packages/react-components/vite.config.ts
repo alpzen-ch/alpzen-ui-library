@@ -11,7 +11,7 @@ export default defineConfig({
         // The directives are preserved, which scripts/test-package.mjs verifies.
         if (warning.code !== 'MODULE_LEVEL_DIRECTIVE') warn(warning);
       },
-      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@griffel\//],
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^@griffel\//, /^@floating-ui\//],
       output: {
         // One output file per module keeps the package tree-shakeable
         // and preserves the "use client" directives.

@@ -73,5 +73,8 @@ visual decisions are tokens, and ESLint reports fixed colors, sizes and shadows 
   can label and describe the control. Prefer native inputs and style them with `:checked`, `:enabled` and `:disabled`, so
   that form reset and `<fieldset disabled>` work. `components/shared` has the frame of text fields
   and the base of checkbox, radio and switch.
+- **Overlays:** use the native `<dialog>` for modal windows and `usePopover` for everything next to a
+  trigger. Both use the top layer of the browser, so no portal and no `z-index` is needed. Add props
+  to the trigger with `useTriggerElement`.
 - **Client directive:** start files that use hooks, context or `makeStyles` with `'use client'`.
 - **Imports:** relative imports end in `.js`, so that the published types work everywhere.
