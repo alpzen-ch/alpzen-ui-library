@@ -7,14 +7,22 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'dot',
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'dot',
   snapshotPathTemplate: '{testDir}/screenshots/{arg}{ext}',
-  // Text is drawn slightly differently from machine to machine.
   expect: { toHaveScreenshot: { maxDiffPixels: 20, threshold: 0.1 } },
   use: {
     baseURL: `http://localhost:${port}`,
     viewport: { width: 1200, height: 760 },
     trace: 'retain-on-failure',
+    launchOptions: {
+      // Draws text independently of the font settings of the machine, so that the screenshots
+      // also match in CI.
+      args: [
+        '--font-render-hinting=none',
+        '--disable-lcd-text',
+        '--disable-font-subpixel-positioning',
+      ],
+    },
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {

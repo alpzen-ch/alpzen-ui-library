@@ -73,7 +73,7 @@ test.describe('menu', () => {
         .poll(async () => {
           const [a, b] = [(await trigger.boundingBox())!, (await menu.boundingBox())!];
           const start = dir === 'ltr' ? b.x - a.x : a.x + a.width - (b.x + b.width);
-          return [Math.round(start), Math.round(b.y - a.y - a.height)];
+          return [Math.round(Math.abs(start)), Math.round(b.y - a.y - a.height)];
         })
         .toEqual([0, 6]);
     });

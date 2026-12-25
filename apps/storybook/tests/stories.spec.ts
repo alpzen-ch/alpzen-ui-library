@@ -19,7 +19,8 @@ for (const { id } of stories) {
       });
       // The story decides about density with its own globals.
       await openStory(page, id, { theme });
-      await expect(page).toHaveScreenshot(`${id}-${theme}.png`, { fullPage: true });
+      // Soft, so that a visual change does not hide the checks below.
+      await expect.soft(page).toHaveScreenshot(`${id}-${theme}.png`, { fullPage: true });
 
       await page.evaluate(axeCore.source);
       const violations = await page.evaluate(async () => {
