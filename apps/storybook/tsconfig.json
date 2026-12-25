@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@alpzen/react-components": ["../../packages/react-components/src/index.ts"]
+    }
+  },
+  "include": ["stories", ".storybook/*"]
+}
