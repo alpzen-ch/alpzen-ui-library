@@ -43,24 +43,28 @@ const useStyles = makeStyles({
     '& option:disabled': { color: tokens.colorNeutralForegroundDisabled },
   },
   disabled: { cursor: 'not-allowed', opacity: 1 },
-  // The space at the end is for the icon.
+  // The space at the end is for the icon. Without a line height, the browser takes one that depends
+  // on the installed fonts.
   small: {
     paddingBlock: 0,
     paddingInlineStart: tokens.fieldPaddingSmall,
     paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase200,
+    lineHeight: tokens.lineHeightBase200,
   },
   medium: {
     paddingBlock: 0,
     paddingInlineStart: tokens.fieldPaddingMedium,
     paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase300,
+    lineHeight: tokens.lineHeightBase300,
   },
   large: {
     paddingBlock: 0,
     paddingInlineStart: tokens.fieldPaddingLarge,
     paddingInlineEnd: iconSpace,
     fontSize: tokens.fontSizeBase400,
+    lineHeight: tokens.lineHeightBase400,
   },
   icon: {
     position: 'absolute',

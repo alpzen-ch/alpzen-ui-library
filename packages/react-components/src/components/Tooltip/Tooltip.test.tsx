@@ -36,7 +36,7 @@ it('appears on hover after a delay and disappears with Escape', async () => {
     <Tooltip
       content="Help"
       relationship="inaccessible"
-      showDelay={20}
+      showDelay={300}
       hideDelay={20}
       onVisibleChange={onVisibleChange}
     >
