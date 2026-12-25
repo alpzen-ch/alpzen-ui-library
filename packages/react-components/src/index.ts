@@ -17,6 +17,17 @@ export * from './components/Accordion/index.js';
 export * from './components/Badge/index.js';
 export * from './components/Button/index.js';
 export * from './components/Card/index.js';
+export * from './components/Checkbox/index.js';
+export * from './components/Field/index.js';
 export * from './components/Input/index.js';
+export * from './components/Radio/index.js';
+export * from './components/Select/index.js';
+export * from './components/Switch/index.js';
 export * from './components/Table/index.js';
 export * from './components/Tabs/index.js';
+export * from './components/Textarea/index.js';
+export type {
+  ChoiceNativeProps,
+  ChoiceOwnProps,
+  ChoiceState,
+} from './components/shared/choice.types.js';

@@ -4,8 +4,12 @@ import {
   AccordionItem,
   Button,
   Card,
+  Checkbox,
   Input,
   makeStyles,
+  Radio,
+  Select,
+  Switch,
   Tab,
   TabList,
   tokens,
@@ -48,6 +52,24 @@ const examples: { name: string; render: (state: string) => ReactNode }[] = [
     ),
   },
   { name: 'Input', render: (state) => <Input aria-label={`Name ${state}`} placeholder="Name" /> },
+  {
+    name: 'Select',
+    render: (state) => (
+      <Select aria-label={`Currency ${state}`}>
+        <option>CHF</option>
+      </Select>
+    ),
+  },
+  ...[false, true].map((on) => ({
+    name: on ? 'Choice, selected' : 'Choice',
+    render: (state: string) => (
+      <>
+        <Checkbox aria-label={`Checkbox ${state} ${on}`} defaultChecked={on} />{' '}
+        <Radio value="a" aria-label={`Radio ${state} ${on}`} defaultChecked={on} />{' '}
+        <Switch aria-label={`Switch ${state} ${on}`} defaultChecked={on} />
+      </>
+    ),
+  })),
 ];
 
 const useStyles = makeStyles({

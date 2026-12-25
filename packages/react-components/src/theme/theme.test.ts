@@ -91,6 +91,12 @@ describe.each([
     ).toBeGreaterThanOrEqual(3);
   });
 
+  it('has checked controls with 3:1 contrast', () => {
+    expect(
+      contrast(theme.colorBrandBackground, theme.colorNeutralBackground1),
+    ).toBeGreaterThanOrEqual(3);
+  });
+
   it('has a focus ring with 3:1 contrast', () => {
     expect(contrast(theme.colorStrokeFocus, theme.colorNeutralBackground1)).toBeGreaterThanOrEqual(
       3,

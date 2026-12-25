@@ -57,5 +57,9 @@ light in front of and slightly above the screen.
 - **Naming:** reuse `appearance`, `size` and `shape` with the values known from `Button`.
 - **Accessibility:** use native elements where possible, `createFocusOutlineStyle` for focus, and
   the [ARIA patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) for everything else.
+- **Form controls:** pass the native props through `useFieldControlProps`, so that a surrounding `Field`
+  can label and describe the control. Prefer native inputs and style them with `:checked`, `:enabled` and `:disabled`, so
+  that form reset and `<fieldset disabled>` work. `components/shared` has the frame of text fields
+  and the base of checkbox, radio and switch.
 - **Client directive:** start files that use hooks, context or `makeStyles` with `'use client'`.
 - **Imports:** relative imports end in `.js`, so that the published types work everywhere.

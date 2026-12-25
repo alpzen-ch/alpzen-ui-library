@@ -2,6 +2,7 @@
 
 import { makeStyles, mergeClasses, shorthands } from '@griffel/react';
 import { tokens } from '../../theme/index.js';
+import { useFrameClassName } from '../shared/useFrameClassName.js';
 import type { InputState } from './Input.types.js';
 
 export const inputClassNames = {
@@ -12,60 +13,6 @@ export const inputClassNames = {
 };
 
 const useRootStyles = makeStyles({
-  base: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    boxSizing: 'border-box',
-    minWidth: 0,
-    verticalAlign: 'middle',
-    fontFamily: tokens.fontFamilyBase,
-    color: tokens.colorNeutralForeground1,
-    borderRadius: tokens.borderRadiusMedium,
-    cornerShape: tokens.cornerShapeSmooth,
-    ...shorthands.borderWidth(tokens.strokeWidthThin),
-    ...shorthands.borderStyle('solid'),
-    ...shorthands.borderColor(tokens.colorNeutralStrokeControl),
-    transitionProperty: 'background-color, border-color',
-    transitionDuration: tokens.durationFaster,
-    transitionTimingFunction: tokens.curveEasyEase,
-    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0.01ms' },
-    '@media (hover: hover)': {
-      ':hover:not(:focus-within)': {
-        ...shorthands.borderColor(tokens.colorNeutralStrokeAccessible),
-      },
-    },
-    // The ring lies on the border, so that the field does not seem to grow.
-    ':focus-within': {
-      ...shorthands.borderColor(tokens.colorStrokeFocus),
-      outlineWidth: tokens.strokeWidthThick,
-      outlineStyle: 'solid',
-      outlineColor: tokens.colorStrokeFocus,
-      outlineOffset: '-1px',
-    },
-  },
-  outline: { backgroundColor: tokens.colorNeutralBackground1 },
-  filled: { backgroundColor: tokens.colorNeutralBackground3 },
-  invalid: {
-    ...shorthands.borderColor(tokens.colorDangerForeground),
-    '@media (hover: hover)': {
-      ':hover:not(:focus-within)': { ...shorthands.borderColor(tokens.colorDangerForeground) },
-    },
-    ':focus-within': {
-      ...shorthands.borderColor(tokens.colorDangerForeground),
-      outlineColor: tokens.colorDangerForeground,
-    },
-  },
-  disabled: {
-    color: tokens.colorNeutralForegroundDisabled,
-    backgroundColor: tokens.colorNeutralBackgroundDisabled,
-    cursor: 'not-allowed',
-    ...shorthands.borderColor(tokens.colorNeutralStrokeDisabled),
-    '@media (hover: hover)': {
-      ':hover:not(:focus-within)': { ...shorthands.borderColor(tokens.colorNeutralStrokeDisabled) },
-    },
-    '@media (forced-colors: active)': { ...shorthands.borderColor('GrayText') },
-  },
-
   small: {
     height: '24px',
     paddingInline: tokens.spacingS,
@@ -121,22 +68,15 @@ const useStyles = makeStyles({
 export const useInputStyles = (state: InputState): InputState => {
   const root = useRootStyles();
   const styles = useStyles();
-  const { appearance, size, disabled, invalid, contentBefore, contentAfter } = state;
+  const frame = useFrameClassName(state);
+  const { size, disabled, contentBefore, contentAfter } = state;
   const contentClass = mergeClasses(styles.content, disabled && styles.contentDisabled);
 
   return {
     ...state,
     root: {
       ...state.root,
-      className: mergeClasses(
-        inputClassNames.root,
-        root.base,
-        root[appearance],
-        root[size],
-        invalid && root.invalid,
-        disabled && root.disabled,
-        state.root.className,
-      ),
+      className: mergeClasses(inputClassNames.root, frame, root[size], state.root.className),
     },
     input: {
       ...state.input,

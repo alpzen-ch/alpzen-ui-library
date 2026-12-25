@@ -4,7 +4,7 @@ Free and open source React components with the Alpzen design. The API follows th
 Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyles`.
 
 > Status: early development, not published to npm yet. Available: Accordion, Badge,
-> Button, Card, Input, Table, Tabs.
+> Button, Card, Checkbox, Field, Input, Radio, Select, Switch, Table, Tabs, Textarea.
 
 ## Usage
 
@@ -26,6 +26,14 @@ import { makeStyles, tokens } from '@alpzen/react-components';
 const useStyles = makeStyles({
   card: { padding: tokens.spacingL, borderRadius: tokens.borderRadiusLarge },
 });
+```
+
+Build forms with `Field`, which connects label, help and error message with the control:
+
+```tsx
+<Field label="Email" required validationMessage={error}>
+  <Input type="email" value={email} onChange={(_, data) => setEmail(data.value)} />
+</Field>
 ```
 
 Use your own brand with `createLightTheme(brand)` and `createDarkTheme(brand)`, where `brand` is a
