@@ -14,6 +14,7 @@ export * from './theme/index.js';
 export * from './provider/index.js';
 export * from './utilities/index.js';
 export * from './components/Accordion/index.js';
+export * from './components/Avatar/index.js';
 export * from './components/Badge/index.js';
 export * from './components/Button/index.js';
 export * from './components/Card/index.js';

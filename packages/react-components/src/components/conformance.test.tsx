@@ -44,6 +44,7 @@ const examples: Record<string, Example> = {
     ),
   },
   AlpzenProvider: {},
+  Avatar: { props: { name: 'Anna Keller' } },
   Badge: {},
   Button: {},
   Card: {},
