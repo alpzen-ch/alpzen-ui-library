@@ -1,0 +1,29 @@
+name: Something does not work
+description: A component looks or behaves wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: A link to a small example helps the most. Code is fine too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the library
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and version of React
+      placeholder: Safari 18, React 19

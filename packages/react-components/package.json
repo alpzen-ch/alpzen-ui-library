@@ -9,9 +9,10 @@
     "design-system",
     "accessibility"
   ],
-  "homepage": "https://storybook.alpzen-group.ch/",
+  "homepage": "https://ui.alpzen-group.ch/",
   "bugs": "https://github.com/alpzen-ch/alpzen-ui-library/issues",
   "license": "MIT",
+  "author": "Tim Flavio Ineichen (https://tim.alpzen-group.ch)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alpzen-ch/alpzen-ui-library.git",

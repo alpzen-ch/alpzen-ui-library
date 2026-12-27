@@ -1,5 +1,9 @@
 # Alpzen UI Library
 
+[![npm](https://img.shields.io/npm/v/@alpzen/react-components)](https://www.npmjs.com/package/@alpzen/react-components)
+[![CI](https://github.com/alpzen-ch/alpzen-ui-library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alpzen-ch/alpzen-ui-library/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Free and open source React components with the Alpzen design. The API follows the patterns of
 Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyles`.
 
@@ -12,7 +16,7 @@ Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyle
   <img alt="Example dashboard built with the components" src="docs/images/dashboard-light.png">
 </picture>
 
-**[Try all components in Storybook](https://storybook.alpzen-group.ch/)**
+**[Website](https://ui.alpzen-group.ch/)** · **[All components in Storybook](https://storybook.alpzen-group.ch/)**
 
 ## Why this library
 
@@ -104,10 +108,15 @@ npx playwright install --with-deps firefox webkit
 npm run test:browser:all
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[Creating a component](docs/creating-a-component.md). Changes are listed in the
-[changelog](CHANGELOG.md).
+Changes are listed in the [changelog](CHANGELOG.md).
+
+## Join in
+
+Designers and developers are welcome, also with a first contribution. [CONTRIBUTING.md](CONTRIBUTING.md)
+shows how to start, and [Creating a component](docs/creating-a-component.md) how a component is made.
+Everyone follows the [code of conduct](CODE_OF_CONDUCT.md). Please report security problems
+[privately](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Made in Switzerland by [Tim Flavio Ineichen](https://tim.alpzen-group.ch/en/) and Alpzen.
