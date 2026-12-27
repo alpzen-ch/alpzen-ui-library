@@ -59,6 +59,7 @@ const examples: Record<string, Example> = {
   Divider: {},
   Field: {},
   Input: {},
+  Link: { props: { href: '/' } },
   MenuDivider: inMenu,
   MenuGroup: inMenu,
   MenuItem: inMenu,

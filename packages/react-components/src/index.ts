@@ -23,6 +23,7 @@ export * from './components/Dialog/index.js';
 export * from './components/Divider/index.js';
 export * from './components/Field/index.js';
 export * from './components/Input/index.js';
+export * from './components/Link/index.js';
 export * from './components/Menu/index.js';
 export * from './components/Radio/index.js';
 export * from './components/Select/index.js';
