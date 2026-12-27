@@ -14,8 +14,11 @@ export interface MenuOnOpenChangeData {
 export interface MenuProps {
   /** A `MenuTrigger` and a `MenuPopover`. */
   children: ReactNode;
+  /** Whether the menu is open, if you keep the state yourself. */
   open?: boolean;
+  /** Whether the menu is open at the start, if it keeps its own state. */
   defaultOpen?: boolean;
+  /** Called when the menu wants to open or close. The new state is in `data.open`. */
   onOpenChange?: (event: MenuOpenChangeEvent, data: MenuOnOpenChangeData) => void;
   /** @default 'below-start' */
   positioning?: Positioning;

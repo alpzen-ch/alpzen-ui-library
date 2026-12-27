@@ -30,6 +30,7 @@ export interface CardHeaderProps extends Omit<ComponentPropsWithoutRef<'div'>, '
   image?: Slot<'div'>;
   /** Title. Use `{ as: 'h2', children: … }` to make it a heading. */
   header?: Slot<'div', HeadingElement>;
+  /** Second line below the title. */
   description?: Slot<'div'>;
   /** Buttons at the end of the header. */
   action?: Slot<'div'>;

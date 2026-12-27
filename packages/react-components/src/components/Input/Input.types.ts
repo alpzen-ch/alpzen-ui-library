@@ -2,6 +2,7 @@ import type { ChangeEvent, ComponentPropsWithoutRef } from 'react';
 import type { ResolvedSlot, Slot } from '../../utilities/index.js';
 
 export interface InputOnChangeData {
+  /** New text. */
   value: string;
 }
 
@@ -18,9 +19,13 @@ export interface InputOwnProps {
   root?: Slot<'span'>;
   /** The native input. Receives the `ref` and all other props. */
   input?: Slot<'input'>;
+  /** Kind of text. It decides the keyboard on phones. @default 'text' */
   type?: 'text' | 'email' | 'number' | 'password' | 'search' | 'tel' | 'url';
+  /** Current text, if you keep the state yourself. */
   value?: string;
+  /** Text at the start, if the input keeps its own state. */
   defaultValue?: string;
+  /** Called on every change. The new text is in `data.value`. */
   onChange?: (event: ChangeEvent<HTMLInputElement>, data: InputOnChangeData) => void;
 }
 

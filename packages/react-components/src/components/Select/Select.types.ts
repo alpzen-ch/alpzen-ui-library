@@ -2,6 +2,7 @@ import type { ChangeEvent, ComponentPropsWithoutRef } from 'react';
 import type { ResolvedSlot, Slot } from '../../utilities/index.js';
 
 export interface SelectOnChangeData {
+  /** Value of the selected option. */
   value: string;
 }
 
@@ -16,8 +17,11 @@ export interface SelectOwnProps {
   root?: Slot<'span'>;
   /** The native select. Receives the `ref` and all other props. */
   select?: Slot<'select'>;
+  /** Selected value, if you keep the state yourself. */
   value?: string;
+  /** Selected value at the start, if the select keeps its own state. */
   defaultValue?: string;
+  /** Called when the visitor selects an option. Its value is in `data.value`. */
   onChange?: (event: ChangeEvent<HTMLSelectElement>, data: SelectOnChangeData) => void;
 }
 

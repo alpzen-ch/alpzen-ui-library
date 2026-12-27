@@ -5,6 +5,10 @@ changes.
 
 ## Unreleased
 
+- **AI tools:** the package contains `llms.txt`, a guide with every component, its props and a tested example. The
+  README shows the two lines that make an AI tool use it.
+- Descriptions for all props, which editors show while you type
+
 ## 0.1.0
 
 First release.

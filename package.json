@@ -13,6 +13,7 @@
   "scripts": {
     "start": "npm run dev -w @alpzen/storybook",
     "build": "npm run build -w @alpzen/react-components",
+    "build:llms": "npm run build:llms -w @alpzen/react-components",
     "build:storybook": "npm run build -w @alpzen/storybook",
     "lint": "eslint .",
     "format": "prettier --write .",

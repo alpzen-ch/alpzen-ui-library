@@ -110,6 +110,16 @@ npm run test:browser:all
 
 Changes are listed in the [changelog](CHANGELOG.md).
 
+## With AI tools
+
+The package contains a guide for AI tools: every component with its props and a tested example. It has the same
+version as the code, so nothing is guessed or outdated. Add this to the `AGENTS.md` or `CLAUDE.md` of your project:
+
+```md
+The UI is built with @alpzen/react-components. Before you write or change UI, read
+node_modules/@alpzen/react-components/llms.txt and use only what is described there.
+```
+
 ## Join in
 
 Designers and developers are welcome, also with a first contribution. [CONTRIBUTING.md](CONTRIBUTING.md)

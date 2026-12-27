@@ -56,6 +56,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   );
 });
 
+/** Contains the `TableRow` with the column headers. */
 export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>(
   function TableHeader({ className, ...rest }, ref) {
     return (
@@ -64,6 +65,7 @@ export const TableHeader = forwardRef<HTMLTableSectionElement, TableHeaderProps>
   },
 );
 
+/** Contains a `TableRow` for each entry. */
 export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(function TableBody(
   { className, ...rest },
   ref,
@@ -78,6 +80,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(fun
   );
 });
 
+/** One row with `TableCell`s, or with `TableHeaderCell`s in the header. */
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
   { className, ...rest },
   ref,
@@ -85,6 +88,7 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function 
   return <tr {...rest} ref={ref} className={mergeClasses(tableClassNames.row, className)} />;
 });
 
+/** One value. */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
   { align = 'start', className, ...rest },
   ref,

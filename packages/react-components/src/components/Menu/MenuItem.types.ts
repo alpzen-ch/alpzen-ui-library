@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import type { ResolvedSlot, Slot } from '../../utilities/index.js';
 
 export interface MenuItemOwnProps {
+  /** Icon before the text. */
   icon?: Slot<'span'>;
   /** Text at the end, for example a keyboard shortcut. */
   secondaryContent?: Slot<'span'>;
