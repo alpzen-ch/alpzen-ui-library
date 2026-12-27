@@ -16,6 +16,7 @@ export * from './utilities/index.js';
 export * from './components/Accordion/index.js';
 export * from './components/Avatar/index.js';
 export * from './components/Badge/index.js';
+export * from './components/Breadcrumb/index.js';
 export * from './components/Button/index.js';
 export * from './components/Card/index.js';
 export * from './components/Checkbox/index.js';

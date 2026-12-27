@@ -46,6 +46,8 @@ const examples: Record<string, Example> = {
   AlpzenProvider: {},
   Avatar: { props: { name: 'Anna Keller' } },
   Badge: {},
+  Breadcrumb: {},
+  BreadcrumbItem: { wrap: (element) => <ol>{element}</ol> },
   Button: {},
   Card: {},
   CardFooter: {},
