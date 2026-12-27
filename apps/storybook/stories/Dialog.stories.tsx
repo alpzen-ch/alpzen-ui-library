@@ -119,6 +119,33 @@ const TermsDialog = (props: ExampleProps) => (
   </Dialog>
 );
 
+const FormDialog = (props: ExampleProps) => (
+  <Dialog {...props}>
+    <DialogTrigger>
+      <Button>New customer</Button>
+    </DialogTrigger>
+    <DialogSurface>
+      <form onSubmit={(event) => event.preventDefault()}>
+        <DialogBody>
+          <DialogTitle>New customer</DialogTitle>
+          <DialogContent className={useStyles().fields}>
+            {['Company', 'Contact', 'Email', 'Phone', 'Street', 'City', 'Country'].map((label) => (
+              <Field key={label} label={label}>
+                <Input />
+              </Field>
+            ))}
+          </DialogContent>
+          <DialogActions>
+            <Button type="submit" appearance="primary">
+              Create
+            </Button>
+          </DialogActions>
+        </DialogBody>
+      </form>
+    </DialogSurface>
+  </Dialog>
+);
+
 const meta = { title: 'Components/Dialog', component: Dialog } satisfies Meta<typeof Dialog>;
 
 export default meta;
@@ -138,3 +165,4 @@ export const LongContentOpen: Story = {
   tags: ['!autodocs'],
   render: () => <TermsDialog defaultOpen />,
 };
+export const FormOpen: Story = { tags: ['!autodocs'], render: () => <FormDialog defaultOpen /> };

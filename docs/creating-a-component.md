@@ -13,6 +13,9 @@ has its own folder in `packages/react-components/src/components`:
 | `Button.test.tsx`    | Behavior, keyboard, ref and axe tests                              |
 | `index.ts`           | Public exports, re-exported in `src/index.ts`                      |
 
+Every component that forwards a ref is also listed in `components/conformance.test.tsx`, which checks the
+rules they all share: ref, class name, style, native props, server rendering and hydration.
+
 Components without slots, such as `TableCell`, can live in a single file.
 
 Add a story in `apps/storybook/stories`. Every story is also a browser test: it is checked with axe and
@@ -76,8 +79,11 @@ visual decisions are tokens, and ESLint reports fixed colors, sizes and shadows 
 - **Overlays:** use the native `<dialog>` for modal windows and `usePopover` for everything next to a
   trigger. Both use the top layer of the browser, so no portal and no `z-index` is needed. Add props
   to the trigger with `useTriggerElement`.
-- **Loading:** use `Skeleton` where content will appear, and `Spinner` for something that is being
-  done. Both show at once that something is going on, and need no movement to be understood.
+- **Messages:** a `Toast` says what just happened, a `MessageBar` says what holds for the page, and the
+  message of a `Field` says what is wrong with one value.
+- **Loading:** use `Skeleton` where content will appear, `Spinner` for something that is being
+  done, and `ProgressBar` when it takes longer and you know how much is left. All of them can be
+  understood without movement.
 - **Modal windows:** register them with `addModal`, so that toasts stay usable above them.
 - **Client directive:** start files that use hooks, context or `makeStyles` with `'use client'`.
 - **Imports:** relative imports end in `.js`, so that the published types work everywhere.

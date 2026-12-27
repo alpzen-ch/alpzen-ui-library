@@ -21,6 +21,7 @@
     "test": "npm test -w @alpzen/react-components",
     "test:package": "npm run test:package -w @alpzen/react-components",
     "test:browser": "npm run test:browser -w @alpzen/storybook",
+    "test:browser:all": "npm run test:browser:all -w @alpzen/storybook",
     "test:browser:update": "npm run test:browser:update -w @alpzen/storybook"
   },
   "devDependencies": {

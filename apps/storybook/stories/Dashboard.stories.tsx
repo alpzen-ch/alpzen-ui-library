@@ -164,6 +164,8 @@ const useStyles = makeStyles({
   },
   page: {
     display: 'grid',
+    // Never wider than the window, whatever is inside.
+    gridTemplateColumns: 'minmax(0, 1fr)',
     gap: tokens.spacingXL,
     alignContent: 'start',
     boxSizing: 'border-box',

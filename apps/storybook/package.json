@@ -8,8 +8,9 @@
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
     "typecheck": "tsc --noEmit",
-    "test:browser": "playwright test",
-    "test:browser:update": "playwright test --update-snapshots"
+    "test:browser": "playwright test --project=chromium",
+    "test:browser:all": "playwright test",
+    "test:browser:update": "playwright test --project=chromium --update-snapshots"
   },
   "dependencies": {
     "@alpzen/react-components": "*",
