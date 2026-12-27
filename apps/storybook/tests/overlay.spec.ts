@@ -61,6 +61,17 @@ test.describe('dialog', () => {
   });
 });
 
+test('a form in a dialog has the full width, and only its content scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 500 });
+  await openStory(page, 'components-dialog--form-open');
+  const dialog = page.getByRole('dialog');
+  const outer = (await dialog.boundingBox())!;
+  const inner = (await dialog.locator('.alp-DialogBody').boundingBox())!;
+  expect(outer.width - inner.width).toBeLessThanOrEqual(2);
+  await expect(page.getByRole('button', { name: 'Create' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('heading', { name: 'New customer' })).toBeInViewport({ ratio: 1 });
+});
+
 test.describe('menu', () => {
   for (const dir of ['ltr', 'rtl']) {
     test(`opens at the start of its button, ${dir}`, async ({ page }) => {

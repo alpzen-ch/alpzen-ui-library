@@ -6,6 +6,7 @@ import type { ComponentPropsWithoutRef, ForwardedRef, MouseEvent, PointerEvent }
 import { tokens } from '../../theme/index.js';
 import { useIsomorphicLayoutEffect, useMergedRefs } from '../../utilities/index.js';
 import { appear, floatingSurface } from '../shared/floatingStyles.js';
+import { focusableSelector } from '../shared/focusable.js';
 import { addModal } from '../shared/modalStack.js';
 import { DialogSurfaceContext, useDialogContext } from './DialogContext.js';
 
@@ -33,6 +34,14 @@ const useStyles = makeStyles({
     ...appear({ transform: 'translateY(8px) scale(0.98)' }),
     animationDuration: tokens.durationNormal,
     '[open]': { display: 'flex' },
+    // A form around the body passes the size on, so that only the content scrolls.
+    '& > form': {
+      display: 'flex',
+      flexDirection: 'column',
+      flexGrow: 1,
+      minWidth: 0,
+      minHeight: 0,
+    },
     '::backdrop': {
       backgroundColor: tokens.colorBackdrop,
       ...appear({}),
@@ -41,19 +50,16 @@ const useStyles = makeStyles({
   },
 });
 
-const focusable =
-  ':is(a[href], button, input, select, textarea, [tabindex="0"]):not(:disabled, [aria-disabled=true])';
-
 /** Prefers the first field, then the first action, over the close button in the title. */
 const focusInitial = (dialog: HTMLElement) =>
   (
     dialog.querySelector<HTMLElement>('[data-autofocus]') ??
-    dialog.querySelector<HTMLElement>(`.alp-DialogContent ${focusable}`) ??
-    dialog.querySelector<HTMLElement>(`.alp-DialogActions ${focusable}`)
+    dialog.querySelector<HTMLElement>(`.alp-DialogContent ${focusableSelector}`) ??
+    dialog.querySelector<HTMLElement>(`.alp-DialogActions ${focusableSelector}`)
   )?.focus();
 
 /**
- * The window itself. Contains a `DialogBody`. The first field or action gets the focus, or the
+ * The window itself. Contains a `DialogBody`, or a `<form>` with one. The first field or action gets the focus, or the
  * element with `data-autofocus`.
  */
 export const DialogSurface = forwardRef<HTMLDialogElement, DialogSurfaceProps>(
