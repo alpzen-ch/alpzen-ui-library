@@ -1,4 +1,4 @@
-# @alpzen/react-components 0.1.0
+# @alpzen/react-components 0.2.0
 
 React components for calm, clear products: light and dark theme, brand colors, three densities and
 accessibility built in. This file describes the whole library for AI tools. It is generated from the source
