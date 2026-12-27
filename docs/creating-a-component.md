@@ -79,6 +79,8 @@ visual decisions are tokens, and ESLint reports fixed colors, sizes and shadows 
 - **Overlays:** use the native `<dialog>` for modal windows and `usePopover` for everything next to a
   trigger. Both use the top layer of the browser, so no portal and no `z-index` is needed. Add props
   to the trigger with `useTriggerElement`.
+- **Messages:** a `Toast` says what just happened, a `MessageBar` says what holds for the page, and the
+  message of a `Field` says what is wrong with one value.
 - **Loading:** use `Skeleton` where content will appear, and `Spinner` for something that is being
   done. Both show at once that something is going on, and need no movement to be understood.
 - **Modal windows:** register them with `addModal`, so that toasts stay usable above them.

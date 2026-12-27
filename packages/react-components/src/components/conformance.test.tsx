@@ -66,6 +66,7 @@ const examples: Record<string, Example> = {
   MenuGroup: inMenu,
   MenuItem: inMenu,
   MenuPopover: inMenu,
+  MessageBar: {},
   Radio: { props: { value: 'a' } },
   RadioGroup: {},
   Select: {},
