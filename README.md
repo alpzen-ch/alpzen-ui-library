@@ -120,6 +120,8 @@ The UI is built with @alpzen/react-components. Before you write or change UI, re
 node_modules/@alpzen/react-components/llms.txt and use only what is described there.
 ```
 
+In [our small test](docs/ai-test.md), 16 of 16 generated interfaces compiled with the guide, and 2 of 16 without.
+
 ## Join in
 
 Designers and developers are welcome, also with a first contribution. [CONTRIBUTING.md](CONTRIBUTING.md)
