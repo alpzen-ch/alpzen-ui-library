@@ -6,6 +6,7 @@ import type { ComponentPropsWithoutRef, ForwardedRef, MouseEvent, PointerEvent }
 import { tokens } from '../../theme/index.js';
 import { useIsomorphicLayoutEffect, useMergedRefs } from '../../utilities/index.js';
 import { appear, floatingSurface } from '../shared/floatingStyles.js';
+import { addModal } from '../shared/modalStack.js';
 import { DialogSurfaceContext, useDialogContext } from './DialogContext.js';
 
 export const dialogSurfaceClassNames = { root: 'alp-DialogSurface' };
@@ -93,8 +94,12 @@ const OpenDialog = ({
       dialog.setAttribute('open', '');
     }
     focusInitial(dialog);
-    // Also gives the focus back to the element that had it before.
-    return () => dialog.close?.();
+    const removeModal = addModal(dialog);
+    return () => {
+      removeModal();
+      // Also gives the focus back to the element that had it before.
+      dialog.close?.();
+    };
   }, []);
 
   const isBackdrop = (event: MouseEvent<HTMLDialogElement>) => {

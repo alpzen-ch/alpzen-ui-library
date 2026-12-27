@@ -141,3 +141,86 @@ test.describe('tooltip', () => {
     await expect(page.getByRole('menu', { name: 'More actions' })).toBeVisible();
   });
 });
+
+test.describe('toast', () => {
+  test('appears at every position inside the window, also from right to left', async ({ page }) => {
+    for (const dir of ['ltr', 'rtl']) {
+      await openStory(page, 'components-toast--position', { dir });
+      for (const position of ['top-start', 'top', 'top-end', 'bottom-start', 'bottom']) {
+        await page.getByRole('button', { name: position, exact: true }).click();
+        const toast = page.locator('.alp-Toast').filter({ hasText: `Shown at ${position}` });
+        await expect(toast).toBeVisible();
+        const [side, align] = position.split('-');
+        await expect
+          .poll(async () => {
+            const box = (await toast.boundingBox())!;
+            const gaps = { left: box.x, right: 1200 - box.x - box.width };
+            const start = dir === 'ltr' ? gaps.left : gaps.right;
+            const end = dir === 'ltr' ? gaps.right : gaps.left;
+            return {
+              edge: Math.round(side === 'top' ? box.y : 760 - box.y - box.height),
+              align: Math.round(align === 'start' ? start : align === 'end' ? end : start - end),
+            };
+          })
+          .toEqual({ edge: 16, align: align ? 16 : 0 });
+        await toast.getByRole('button', { name: 'Dismiss' }).click();
+        await expect(toast).toBeHidden();
+      }
+    }
+  });
+
+  test('replaces the progress with the result and stays under the pointer', async ({ page }) => {
+    await openStory(page, 'components-toast--default');
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Saving changes')).toBeVisible();
+    const saved = page.getByText('Changes saved');
+    await expect(saved).toBeVisible();
+    await expect(page.locator('.alp-Toast')).toHaveCount(1);
+    await saved.hover();
+    await page.waitForTimeout(5500);
+    await expect(saved).toBeVisible();
+    await page.mouse.move(10, 300);
+    await expect(saved).toBeHidden({ timeout: 7000 });
+  });
+
+  test('its action works and dismisses it', async ({ page }) => {
+    await openStory(page, 'components-toast--default');
+    await page.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('button', { name: 'Undo' }).click();
+    await expect(page.getByText('Invoice deleted')).toBeHidden();
+    await expect(page.getByText('Invoice restored')).toBeVisible();
+  });
+
+  test('can be used above a dialog and stays when the dialog closes', async ({ page }) => {
+    await openStory(page, 'components-toast--with-dialog');
+    await page.getByRole('button', { name: 'Share project' }).click();
+    const dialog = page.getByRole('dialog');
+    const copy = page.getByRole('button', { name: 'Copy link' });
+    await copy.click();
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    await expect(page.getByText('Link copied')).toBeHidden();
+    await expect(dialog).toBeVisible();
+
+    await copy.click();
+    await page.getByRole('button', { name: 'Dismiss' }).focus();
+    await page.keyboard.press('Escape');
+    await expect(page.getByText('Link copied')).toBeHidden();
+    await expect(dialog).toBeVisible();
+
+    await copy.click();
+    await page.getByRole('button', { name: 'Done' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText('Link copied')).toBeVisible();
+    await page.getByRole('button', { name: 'Dismiss' }).click();
+    await expect(page.getByText('Link copied')).toBeHidden();
+  });
+
+  test('fits on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 600 });
+    await openStory(page, 'components-toast--default');
+    await page.getByRole('button', { name: 'Fail' }).click();
+    const box = (await page.locator('.alp-Toast').boundingBox())!;
+    expect(box.x).toBe(16);
+    expect(box.width).toBe(288);
+  });
+});

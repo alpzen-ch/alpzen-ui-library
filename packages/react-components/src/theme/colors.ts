@@ -22,6 +22,8 @@ export const lightColors = (brand: BrandVariants) => ({
   colorNeutralBackgroundFloating: '#ffffff',
   /** Area inside a card. Translucent, so that it also works when nested again. */
   colorNeutralBackgroundNested: 'rgb(31 52 92 / 0.055)',
+  /** Placeholder of content that is loading. */
+  colorNeutralBackgroundSkeleton: 'rgb(31 52 92 / 0.1)',
   /** Track of a switch. */
   colorNeutralTrack: '#838c9b',
   colorNeutralTrackHover: '#747d8c',
@@ -99,6 +101,8 @@ export const darkColors = (brand: BrandVariants): ReturnType<typeof lightColors>
   colorNeutralBackgroundFloating: '#242831',
   /** Area inside a card. Translucent, so that it also works when nested again. */
   colorNeutralBackgroundNested: 'rgb(0 0 0 / 0.24)',
+  /** Placeholder of content that is loading. */
+  colorNeutralBackgroundSkeleton: 'rgb(255 255 255 / 0.1)',
   /** Track of a switch. */
   colorNeutralTrack: '#737b8a',
   colorNeutralTrackHover: '#818998',

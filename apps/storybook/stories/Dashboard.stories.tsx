@@ -27,8 +27,10 @@ import {
   TableHeader,
   TableHeaderCell,
   TableRow,
+  ToastProvider,
   tokens,
   typography,
+  useToastController,
 } from '@alpzen/react-components';
 import type { SortDirection } from '@alpzen/react-components';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -369,105 +371,115 @@ const Invoices = () => {
   );
 };
 
-const NewInvoice = () => (
-  <Dialog>
-    <DialogTrigger>
-      <Button appearance="primary" icon={<Icon name="add" />}>
-        New invoice
-      </Button>
-    </DialogTrigger>
-    <DialogSurface>
-      <DialogBody>
-        <DialogTitle>New invoice</DialogTitle>
-        <DialogContent className={useStyles().fields}>
-          <Field label="Customer" required>
-            <Input />
-          </Field>
-          <Field label="Amount" required>
-            <Input type="number" contentAfter="CHF" />
-          </Field>
-        </DialogContent>
-        <DialogActions>
-          <DialogTrigger>
-            <Button appearance="subtle">Cancel</Button>
-          </DialogTrigger>
-          <DialogTrigger>
-            <Button appearance="primary">Create</Button>
-          </DialogTrigger>
-        </DialogActions>
-      </DialogBody>
-    </DialogSurface>
-  </Dialog>
-);
+const NewInvoice = () => {
+  const { showToast } = useToastController();
+  return (
+    <Dialog>
+      <DialogTrigger>
+        <Button appearance="primary" icon={<Icon name="add" />}>
+          New invoice
+        </Button>
+      </DialogTrigger>
+      <DialogSurface>
+        <DialogBody>
+          <DialogTitle>New invoice</DialogTitle>
+          <DialogContent className={useStyles().fields}>
+            <Field label="Customer" required>
+              <Input />
+            </Field>
+            <Field label="Amount" required>
+              <Input type="number" contentAfter="CHF" />
+            </Field>
+          </DialogContent>
+          <DialogActions>
+            <DialogTrigger>
+              <Button appearance="subtle">Cancel</Button>
+            </DialogTrigger>
+            <DialogTrigger>
+              <Button
+                appearance="primary"
+                onClick={() => showToast({ intent: 'success', title: 'Invoice created' })}
+              >
+                Create
+              </Button>
+            </DialogTrigger>
+          </DialogActions>
+        </DialogBody>
+      </DialogSurface>
+    </Dialog>
+  );
+};
 
 const Dashboard = () => {
   const styles = useStyles();
   return (
-    <div className={styles.shell}>
-      <nav aria-label="Main" className={styles.sidebar}>
-        <div className={styles.workspace}>
-          <span className={styles.logo} aria-hidden>
-            A
-          </span>
-          Alpzen
-        </div>
-        {navigation.map(({ label, icon }) => (
-          <a
-            key={label}
-            href="#"
-            aria-current={label === 'Overview' ? 'page' : undefined}
-            className={mergeClasses(
-              styles.navItem,
-              styles.focus,
-              label === 'Overview' && styles.navItemCurrent,
-            )}
-            onClick={(event) => event.preventDefault()}
-          >
-            <Icon name={icon} />
-            {label}
-          </a>
-        ))}
-      </nav>
-      <main className={styles.page}>
-        <header className={styles.header}>
-          <h1 className={styles.title}>Overview</h1>
-          <Button appearance="subtle">Help</Button>
-          <Menu positioning="below-end">
-            <MenuTrigger>
-              <Button icon={<Icon name="export" />}>Export</Button>
-            </MenuTrigger>
-            <MenuPopover>
-              <MenuItem secondaryContent=".csv">Spreadsheet</MenuItem>
-              <MenuItem secondaryContent=".pdf">Document</MenuItem>
-            </MenuPopover>
-          </Menu>
-          <NewInvoice />
-        </header>
-
-        <div className={styles.kpis}>
-          {kpis.map(({ label, value, change, good }) => (
-            <Card key={label} as="section" className={styles.kpi}>
-              <div className={styles.muted}>{label}</div>
-              <div className={styles.value}>{value}</div>
-              <div className={styles.muted}>
-                <Badge color={good ? 'success' : 'danger'}>{change}</Badge> vs. November
-              </div>
-            </Card>
+    <ToastProvider>
+      <div className={styles.shell}>
+        <nav aria-label="Main" className={styles.sidebar}>
+          <div className={styles.workspace}>
+            <span className={styles.logo} aria-hidden>
+              A
+            </span>
+            Alpzen
+          </div>
+          {navigation.map(({ label, icon }) => (
+            <a
+              key={label}
+              href="#"
+              aria-current={label === 'Overview' ? 'page' : undefined}
+              className={mergeClasses(
+                styles.navItem,
+                styles.focus,
+                label === 'Overview' && styles.navItemCurrent,
+              )}
+              onClick={(event) => event.preventDefault()}
+            >
+              <Icon name={icon} />
+              {label}
+            </a>
           ))}
-        </div>
+        </nav>
+        <main className={styles.page}>
+          <header className={styles.header}>
+            <h1 className={styles.title}>Overview</h1>
+            <Button appearance="subtle">Help</Button>
+            <Menu positioning="below-end">
+              <MenuTrigger>
+                <Button icon={<Icon name="export" />}>Export</Button>
+              </MenuTrigger>
+              <MenuPopover>
+                <MenuItem secondaryContent=".csv">Spreadsheet</MenuItem>
+                <MenuItem secondaryContent=".pdf">Document</MenuItem>
+              </MenuPopover>
+            </Menu>
+            <NewInvoice />
+          </header>
 
-        <div className={styles.columns}>
-          <Card as="section">
-            <CardHeader
-              header={{ as: 'h2', children: 'Monthly revenue' }}
-              description="Sample data, CHF thousands"
-            />
-            <RevenueChart />
-          </Card>
-          <Invoices />
-        </div>
-      </main>
-    </div>
+          <div className={styles.kpis}>
+            {kpis.map(({ label, value, change, good }) => (
+              <Card key={label} as="section" className={styles.kpi}>
+                <div className={styles.muted}>{label}</div>
+                <div className={styles.value}>{value}</div>
+                <div className={styles.muted}>
+                  <Badge color={good ? 'success' : 'danger'}>{change}</Badge> vs. November
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <div className={styles.columns}>
+            <Card as="section">
+              <CardHeader
+                header={{ as: 'h2', children: 'Monthly revenue' }}
+                description="Sample data, CHF thousands"
+              />
+              <RevenueChart />
+            </Card>
+            <Invoices />
+          </div>
+        </main>
+      </div>
+    </ToastProvider>
   );
 };
 
