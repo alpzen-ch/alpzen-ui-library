@@ -3,9 +3,15 @@
 Free and open source React components with the Alpzen design. The API follows the patterns of
 Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyles`.
 
-> Status: early development, not published to npm yet. Available: Accordion, Badge,
+> Status: early development. The API can still change in every minor version (0.x). Available: Accordion, Badge,
 > Button, Card, Checkbox, Dialog, Field, Input, Menu, Radio, Select,
 > Skeleton, Spinner, Switch, Table, Tabs, Textarea, Toast, Tooltip.
+
+## Installation
+
+```sh
+npm install @alpzen/react-components
+```
 
 ## Usage
 
@@ -74,7 +80,8 @@ npm run test:browser:update   # accept intended visual changes
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and
-[Creating a component](docs/creating-a-component.md).
+[Creating a component](docs/creating-a-component.md). Changes are listed in the
+[changelog](CHANGELOG.md).
 
 ## License
 
