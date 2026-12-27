@@ -1,7 +1,7 @@
 name: Storybook
 
 # Publishes Storybook to GitHub Pages. In the settings of the repository, the source of Pages has
-# to be "GitHub Actions".
+# to be "GitHub Actions", and the custom domain is storybook.alpzen-group.ch.
 on:
   push:
     branches: [main]

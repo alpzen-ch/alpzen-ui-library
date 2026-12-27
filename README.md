@@ -12,7 +12,7 @@ Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyle
   <img alt="Example dashboard built with the components" src="docs/images/dashboard-light.png">
 </picture>
 
-**[Try all components in Storybook](https://alpzen-ch.github.io/alpzen-ui-library/)**
+**[Try all components in Storybook](https://storybook.alpzen-group.ch/)**
 
 ## Why this library
 
