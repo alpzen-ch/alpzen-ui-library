@@ -56,6 +56,7 @@ const examples: Record<string, Example> = {
   DialogContent: inDialog,
   DialogSurface: inDialog,
   DialogTitle: inDialog,
+  Divider: {},
   Field: {},
   Input: {},
   MenuDivider: inMenu,

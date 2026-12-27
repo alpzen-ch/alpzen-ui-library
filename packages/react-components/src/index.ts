@@ -20,6 +20,7 @@ export * from './components/Button/index.js';
 export * from './components/Card/index.js';
 export * from './components/Checkbox/index.js';
 export * from './components/Dialog/index.js';
+export * from './components/Divider/index.js';
 export * from './components/Field/index.js';
 export * from './components/Input/index.js';
 export * from './components/Menu/index.js';

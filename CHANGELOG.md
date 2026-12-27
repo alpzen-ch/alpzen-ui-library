@@ -11,7 +11,7 @@ First release.
 
 - **Theme:** light and dark theme, own brand colors, design tokens, three densities, right-to-left
 - **Forms:** Button, Checkbox, Field, Input, Radio, Select, Switch, Textarea
-- **Content:** Accordion, Avatar, Badge, Card, Table
+- **Content:** Accordion, Avatar, Badge, Card, Divider, Table
 - **Navigation:** Tabs
 - **Overlays:** Dialog, Menu, Tooltip
 - **Feedback:** Skeleton, Spinner, Toast
