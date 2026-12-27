@@ -1,5 +1,10 @@
 # Contributing
 
+Thank you for helping. For small fixes, open a pull request right away. For new components or a changed
+API, [open an issue](https://github.com/alpzen-ch/alpzen-ui-library/issues/new/choose) first, so that
+nobody works in vain. By taking part, you agree to the [code of conduct](CODE_OF_CONDUCT.md), and your
+contribution gets the [MIT license](LICENSE) of the project.
+
 1. Install Node.js 24.15 or newer and run `npm install`.
 2. Create a branch and make your change. For new components, follow
    [Creating a component](docs/creating-a-component.md).
