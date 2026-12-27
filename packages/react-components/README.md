@@ -4,7 +4,7 @@ Free and open source React components with the Alpzen design.
 
 ![Example dashboard built with the components](https://raw.githubusercontent.com/alpzen-ch/alpzen-ui-library/main/docs/images/dashboard-light.png)
 
-[Try all components in Storybook](https://alpzen-ch.github.io/alpzen-ui-library/)
+[Try all components in Storybook](https://storybook.alpzen-group.ch/)
 
 ```sh
 npm install @alpzen/react-components
