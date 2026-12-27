@@ -18,6 +18,7 @@ export const breadcrumbItemClassNames = {
 export type BreadcrumbProps = ComponentPropsWithoutRef<'nav'>;
 
 export interface BreadcrumbItemProps extends ComponentPropsWithoutRef<'li'> {
+  /** Address of the level. */
   href?: string;
   /** The page that is open, which is the last item. It is not a link. @default false */
   current?: boolean;
@@ -67,6 +68,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
   );
 });
 
+/** One level of the path. */
 export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
   function BreadcrumbItem({ href, current = false, link, className, children, ...rest }, ref) {
     const styles = useStyles();

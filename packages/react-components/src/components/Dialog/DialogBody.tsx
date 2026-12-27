@@ -95,6 +95,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(func
   );
 });
 
+/** Text or fields of the dialog. Scrolls if there is not enough space. */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
   { className, ...rest },
   ref,

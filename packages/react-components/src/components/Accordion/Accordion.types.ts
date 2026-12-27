@@ -21,6 +21,7 @@ export interface AccordionProps extends Omit<ComponentPropsWithoutRef<'div'>, 'o
   openItems?: string | string[];
   /** Initially open items, uncontrolled. */
   defaultOpenItems?: string | string[];
+  /** Called when a header is clicked, with the values of the open items. */
   onToggle?: (event: MouseEvent<HTMLButtonElement>, data: AccordionToggleData) => void;
 }
 
@@ -49,6 +50,7 @@ export interface AccordionItemContextValue {
 type HeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 export interface AccordionHeaderProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
+  /** Text of the header. */
   children?: ReactNode;
   /** Use the heading level that fits the page. @default 'div' */
   as?: 'div' | HeadingElement;
@@ -56,6 +58,7 @@ export interface AccordionHeaderProps extends Omit<ComponentPropsWithoutRef<'div
   icon?: Slot<'span'>;
   /** Icon that shows whether the item is open. */
   expandIcon?: Slot<'span'>;
+  /** The button that opens and closes the item. */
   button?: Slot<'button'>;
 }
 

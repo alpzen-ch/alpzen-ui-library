@@ -14,8 +14,11 @@ export interface PopoverOnOpenChangeData {
 export interface PopoverProps {
   /** A `PopoverTrigger` and a `PopoverSurface`. */
   children: ReactNode;
+  /** Whether the popover is open, if you keep the state yourself. */
   open?: boolean;
+  /** Whether the popover is open at the start, if it keeps its own state. */
   defaultOpen?: boolean;
+  /** Called when the popover wants to open or close. The new state is in `data.open`. */
   onOpenChange?: (event: PopoverOpenChangeEvent, data: PopoverOnOpenChangeData) => void;
   /** @default 'below-start' */
   positioning?: Positioning;

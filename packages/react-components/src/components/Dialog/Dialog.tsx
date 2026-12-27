@@ -13,8 +13,11 @@ export interface DialogOnOpenChangeData {
 export interface DialogProps {
   /** A `DialogSurface`, and a `DialogTrigger` unless the dialog is opened with `open`. */
   children: ReactNode;
+  /** Whether the dialog is open, if you keep the state yourself. */
   open?: boolean;
+  /** Whether the dialog is open at the start, if it keeps its own state. */
   defaultOpen?: boolean;
+  /** Called when the dialog wants to open or close. The new state is in `data.open`. */
   onOpenChange?: (event: SyntheticEvent, data: DialogOnOpenChangeData) => void;
   /** An `alert` needs a decision: a click next to it does not close it. @default 'modal' */
   modalType?: 'modal' | 'alert';

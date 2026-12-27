@@ -9,7 +9,9 @@ contribution gets the [MIT license](LICENSE) of the project.
 2. Create a branch and make your change. For new components, follow
    [Creating a component](docs/creating-a-component.md).
 3. Describe changes that users notice under "Unreleased" in the [changelog](CHANGELOG.md).
-4. Run the checks below and open a pull request.
+4. If you changed props, their comments or the examples in `packages/react-components/llms`, run
+   `npm run build:llms` and commit the new `llms.txt`.
+5. Run the checks below and open a pull request.
 
 | Command                | Purpose                                            |
 | ---------------------- | -------------------------------------------------- |
@@ -20,5 +22,8 @@ contribution gets the [MIT license](LICENSE) of the project.
 | `npm run format`       | Format with Prettier                               |
 | `npm run build`        | Build the package                                  |
 | `npm run test:package` | Try the built package in apps with React 18 and 19 |
+
+AI tools find the rules in [AGENTS.md](AGENTS.md). You are responsible for what they write, so read it
+before you open a pull request.
 
 Maintainers publish new versions as described in [Releasing](docs/releasing.md).

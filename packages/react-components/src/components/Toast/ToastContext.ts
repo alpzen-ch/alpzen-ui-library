@@ -15,9 +15,14 @@ export interface ToastOptions extends Omit<ToastProps, 'id' | 'onDismiss' | 'dis
 }
 
 export interface ToastController {
-  /** Shows a toast and returns its id. */
+  /**
+   * Shows a toast and returns its id. Takes the props of `Toast`, an `id` to replace an open toast, and a
+   * `timeout` in milliseconds: 5000 by default, 0 to keep it, as for errors and toasts with an action.
+   */
   showToast: (options: ToastOptions) => string;
+  /** Closes the toast with this id. */
   dismissToast: (id: string) => void;
+  /** Closes all toasts. */
   dismissAllToasts: () => void;
 }
 

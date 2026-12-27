@@ -10,6 +10,7 @@ import { ToastRegion } from './ToastRegion.js';
 import type { ToastEntry, ToastPosition } from './ToastRegion.js';
 
 export interface ToastProviderProps {
+  /** The app, or the part of it that shows toasts. */
   children: ReactNode;
   /** @default 'bottom-end' */
   position?: ToastPosition;

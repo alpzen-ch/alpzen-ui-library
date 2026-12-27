@@ -5,6 +5,7 @@ export type TabAppearance = 'underline' | 'segmented';
 export type TabSize = 'small' | 'medium' | 'large';
 
 export interface TabSelectData {
+  /** Value of the selected tab. */
   value: string;
 }
 
@@ -19,6 +20,7 @@ export interface TabListProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onS
   selectedValue?: string;
   /** Value of the initially selected tab, uncontrolled. */
   defaultSelectedValue?: string;
+  /** Called when the visitor selects a tab. Its value is in `data.value`. */
   onTabSelect?: (event: SyntheticEvent, data: TabSelectData) => void;
   /** Selects tabs already with the arrow keys. Use it if the panels show instantly. */
   selectTabOnFocus?: boolean;
@@ -47,6 +49,7 @@ export interface TabListContextValue {
 export interface TabProps extends Omit<ComponentPropsWithoutRef<'button'>, 'value'> {
   /** Identifies the tab in its `TabList`. */
   value: string;
+  /** Icon before the text. */
   icon?: Slot<'span'>;
 }
 

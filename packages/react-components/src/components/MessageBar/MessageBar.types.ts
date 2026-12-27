@@ -5,6 +5,7 @@ import type { Button } from '../Button/index.js';
 export interface MessageBarOwnProps {
   /** Color and icon. Never carries the meaning alone: the text has to say it too. @default 'info' */
   intent?: 'info' | 'success' | 'warning' | 'error';
+  /** Short summary in bold before the message. */
   title?: Slot<'div'>;
   /** Replaces the icon of the intent. Pass `null` to remove it. */
   icon?: Slot<'span'>;

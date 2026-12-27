@@ -14,6 +14,7 @@ export interface FieldControlProps {
 export interface FieldOwnProps {
   /** One control. Pass a function to connect a control that is not from this library. */
   children?: ReactNode | ((controlProps: FieldControlProps) => ReactNode);
+  /** Label above the control. The field connects it to the control. */
   label?: Slot<'label'>;
   /** Help that is always visible. */
   hint?: Slot<'div'>;

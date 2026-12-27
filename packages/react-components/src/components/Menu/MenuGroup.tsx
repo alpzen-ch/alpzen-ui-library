@@ -9,6 +9,7 @@ export const menuGroupClassNames = { root: 'alp-MenuGroup', header: 'alp-MenuGro
 export const menuDividerClassNames = { root: 'alp-MenuDivider' };
 
 export interface MenuGroupProps extends ComponentPropsWithoutRef<'div'> {
+  /** Title of the group. */
   header: ReactNode;
 }
 export type MenuDividerProps = ComponentPropsWithoutRef<'div'>;

@@ -2,6 +2,7 @@ import type { ChangeEvent, ComponentPropsWithoutRef } from 'react';
 import type { ResolvedSlot, Slot } from '../../utilities/index.js';
 
 export interface TextareaOnChangeData {
+  /** New text. */
   value: string;
 }
 
@@ -16,8 +17,11 @@ export interface TextareaOwnProps {
   root?: Slot<'span'>;
   /** The native textarea. Receives the `ref` and all other props. */
   textarea?: Slot<'textarea'>;
+  /** Current text, if you keep the state yourself. */
   value?: string;
+  /** Text at the start, if the textarea keeps its own state. */
   defaultValue?: string;
+  /** Called on every change. The new text is in `data.value`. */
   onChange?: (event: ChangeEvent<HTMLTextAreaElement>, data: TextareaOnChangeData) => void;
 }
 

@@ -35,6 +35,16 @@ export const App = () => (
 - **Density:** `density="compact"`, `"comfortable"` or `"spacious"` on the provider.
 - **Your own styles:** `makeStyles` and `tokens` work for your components too.
 
+## With AI tools
+
+The package contains a guide for AI tools: every component with its props and a tested example. It has the same
+version as the code, so nothing is guessed or outdated. Add this to the `AGENTS.md` or `CLAUDE.md` of your project:
+
+```md
+The UI is built with @alpzen/react-components. Before you write or change UI, read
+node_modules/@alpzen/react-components/llms.txt and use only what is described there.
+```
+
 ## Support
 
 React 18 and 19, also with server rendering. ES modules only. Chrome and Edge 114, Safari 17 and

@@ -18,6 +18,9 @@ rules they all share: ref, class name, style, native props, server rendering and
 
 Components without slots, such as `TableCell`, can live in a single file.
 
+Add an example in `packages/react-components/llms/examples.tsx` and run `npm run build:llms`. It goes into
+`llms.txt`, the guide for AI tools, together with the comments of the props. Every prop needs one.
+
 Add a story in `apps/storybook/stories`. Every story is also a browser test: it is checked with axe and
 compared with a screenshot in light and dark.
 

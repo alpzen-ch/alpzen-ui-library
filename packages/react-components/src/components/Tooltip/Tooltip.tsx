@@ -25,6 +25,7 @@ export interface TooltipOnVisibleChangeData {
 export interface TooltipProps {
   /** One element that can have a `ref` and be focused, such as a `Button`. */
   children: ReactElement;
+  /** The short text. */
   content: Slot<'div'>;
   /**
    * What the tooltip is for screen readers: the `label` of an icon button, a `description` in
@@ -37,8 +38,11 @@ export interface TooltipProps {
   showDelay?: number;
   /** Milliseconds to move the pointer onto the tooltip. @default 150 */
   hideDelay?: number;
+  /** Whether the tooltip shows, if you keep the state yourself. */
   visible?: boolean;
+  /** Whether the tooltip shows at the start, if it keeps its own state. */
   defaultVisible?: boolean;
+  /** Called when the tooltip wants to show or hide. The new state is in `data.visible`. */
   onVisibleChange?: (
     event: SyntheticEvent | KeyboardEvent | undefined,
     data: TooltipOnVisibleChangeData,

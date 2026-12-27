@@ -1,0 +1,899 @@
+# @alpzen/react-components 0.2.0
+
+React components for calm, clear products: light and dark theme, brand colors, three densities and
+accessibility built in. This file describes the whole library for AI tools. It is generated from the source
+code, so prefer it to what you remember. If a component or prop is not in this file, it does not exist.
+
+## Setup
+
+```sh
+npm install @alpzen/react-components
+```
+
+Place one `AlpzenProvider` around the app, and one `ToastProvider` inside it if the app shows toasts. There is no
+CSS file to import.
+
+```tsx
+import { AlpzenProvider, alpzenLightTheme, ToastProvider } from '@alpzen/react-components';
+
+export const Root = () => (
+  <AlpzenProvider theme={alpzenLightTheme} density="comfortable">
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  </AlpzenProvider>
+);
+```
+
+- React 18 and 19, ES modules only. Everything is imported from `@alpzen/react-components`, never from a subpath.
+- The font is Inter, if the app loads it (for example with `@fontsource-variable/inter`), otherwise the system font.
+- With server rendering, wrap the app in `RendererProvider` with a `createDOMRenderer()`, and put
+  `renderToStyleElements(renderer)` into the head.
+
+## Rules
+
+1. **Change handlers get two arguments:** `(event, data)`. The new value is in `data`: `onChange={(_, data) => setName(data.value)}`.
+   For `Checkbox` and `Switch` it is `data.checked`, for overlays `data.open`.
+2. **State:** pass `value`, `checked` or `open` to keep the state yourself, or the `default…` prop to leave it to the component.
+3. **Slots:** props of the type `Slot` take a text, an element, or an object with props: `label="Name"` or
+   `label={{ children: 'Name', className: styles.label }}`. `null` removes a slot that shows by default.
+4. **Labels:** every field needs a `Field`, and every button with only an icon needs an `aria-label`.
+5. **Errors:** put `validationMessage` on the `Field`, not on the control. It also makes the control invalid.
+6. **One primary button** per view. The others stay `secondary`, `outline` or `subtle`. There is no danger button.
+7. **Icons are not included.** Pass an SVG with `width="1em"`, `height="1em"` and `currentColor`, or an icon library
+   of the app.
+8. **Layout is not included.** There is no `Stack`, `Grid`, `Box` or `Text`. Use HTML elements with `makeStyles`.
+9. **Overlays need no portal and no `z-index`.** `Dialog`, `Menu`, `Popover`, `Tooltip` and toasts use the top layer
+   of the browser.
+
+### If you know Fluent UI
+
+The patterns are the same, but this is not Fluent UI. These names are different:
+
+| Fluent UI                                 | Here                                                     |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `FluentProvider`, `webLightTheme`         | `AlpzenProvider`, `alpzenLightTheme`                     |
+| `Dropdown`, `Option`, `Combobox`          | `Select` with native `<option>`                          |
+| `MenuList`                                | not needed, `MenuItem` goes directly into `MenuPopover`  |
+| `MessageBarBody`, `MessageBarTitle`       | `title` and `children` of `MessageBar`                   |
+| `useToastController(id)`, `dispatchToast` | `useToastController()`, `showToast({ title })`           |
+| `Toaster`                                 | `ToastProvider`                                          |
+| `Persona`                                 | `Avatar` next to your own text                           |
+| `Text`, `Title1`, `Body1`                 | HTML elements with `...typography.title` in `makeStyles` |
+| `tokens.spacingHorizontalM`               | `tokens.spacingM`                                        |
+
+### Not available yet
+
+Combobox, Date Picker, Drawer, Slider and Tree. Use a native element such as `<Input>` or `<select>`, or tell the user.
+
+## Styling
+
+Style with `makeStyles`, outside the component, and only with `tokens`, so that themes and densities keep working. Merge
+class names with `mergeClasses`, the most important one last. Never join them as strings.
+
+```tsx
+import { makeStyles, mergeClasses, shorthands, tokens, typography } from '@alpzen/react-components';
+
+const useStyles = makeStyles({
+  page: { backgroundColor: tokens.colorNeutralBackground2, color: tokens.colorNeutralForeground1 },
+  title: { ...typography.pageTitle, margin: 0 },
+  hint: { ...typography.caption, color: tokens.colorNeutralForeground2 },
+  list: { display: 'grid', gap: tokens.spacingM },
+  error: { ...shorthands.borderColor(tokens.colorDangerStroke) },
+});
+
+const Page = ({ className }: { className?: string }) => {
+  const styles = useStyles();
+  return <main className={mergeClasses(styles.page, className)}>…</main>;
+};
+```
+
+- Text roles in `typography`: `caption`, `captionStrong`, `body`, `label`, `subtitle`, `title`, `pageTitle`, `figure`, `display`.
+- Page: `colorNeutralBackground2`. Card: `Card`, or `colorNeutralBackground1`. Area inside a card: `colorNeutralBackgroundNested`.
+- Text: `colorNeutralForeground1`, less important `colorNeutralForeground2`.
+
+All tokens:
+
+- `colorNeutralForeground1`, `colorNeutralForeground2`, `colorNeutralForeground3`, `colorNeutralForegroundDisabled`, `colorNeutralForegroundOnBrand`, `colorNeutralBackground1`, `colorNeutralBackground1Hover`, `colorNeutralBackground1Pressed`, `colorNeutralBackground1Selected`, `colorNeutralBackground2`, `colorNeutralBackground3`, `colorNeutralBackgroundDisabled`, `colorNeutralBackgroundControl`, `colorNeutralBackgroundFloating`, `colorNeutralBackgroundNested`, `colorNeutralBackgroundSkeleton`, `colorNeutralTrack`, `colorNeutralTrackHover`, `colorNeutralTrackPressed`, `colorSubtleBackground`, `colorSubtleBackgroundHover`, `colorSubtleBackgroundPressed`, `colorNeutralStroke1`, `colorNeutralStroke1Hover`, `colorNeutralStroke1Pressed`, `colorNeutralStroke2`, `colorNeutralStrokeAccessible`, `colorNeutralStrokeControl`, `colorNeutralStrokeDisabled`, `colorBrandForeground1`, `colorBrandForeground1Hover`, `colorBrandForeground1Pressed`, `colorBrandForeground2`, `colorBrandBackground`, `colorBrandBackgroundHover`, `colorBrandBackgroundPressed`, `colorBrandBackgroundSubtle`, `colorBrandBackgroundSubtleHover`, `colorBrandBackgroundSubtlePressed`, `colorBrandStroke1`, `colorBrandStrokeSubtle`, `colorSuccessForeground`, `colorSuccessBackground`, `colorSuccessStroke`, `colorWarningForeground`, `colorWarningBackground`, `colorWarningStroke`, `colorDangerForeground`, `colorDangerBackground`, `colorDangerStroke`, `colorStrokeFocus`, `colorBackdrop`
+- `gradientFloating`
+- `controlHeightSmall`, `controlHeightMedium`, `controlHeightLarge`, `controlPaddingSmall`, `controlPaddingMedium`, `controlPaddingLarge`
+- `fieldPaddingSmall`, `fieldPaddingMedium`, `fieldPaddingLarge`
+- `rowHeightSmall`, `rowHeightMedium`
+- `surfacePaddingSmall`, `surfacePaddingMedium`, `surfacePaddingLarge`, `surfaceGapSmall`, `surfaceGapMedium`, `surfaceGapLarge`
+- `elevationSunken`, `elevationFlat`, `elevationCard`, `elevationControl`, `elevationRaised`, `elevationDropdown`, `elevationPopover`, `elevationDialog`
+- `fontFamilyBase`, `fontFamilyMonospace`, `fontSizeBase200`, `fontSizeBase300`, `fontSizeBase400`, `fontSizeBase500`, `fontSizeBase600`, `fontSizeHero700`, `fontSizeHero800`, `fontSizeHero900`, `fontWeightRegular`, `fontWeightMedium`, `fontWeightSemibold`, `fontWeightBold`
+- `lineHeightBase200`, `lineHeightBase300`, `lineHeightBase400`, `lineHeightBase500`, `lineHeightBase600`, `lineHeightHero700`, `lineHeightHero800`, `lineHeightHero900`
+- `letterSpacingTight`, `letterSpacingTighter`
+- `iconStrokeWidth`, `iconSizeSmall`, `iconSizeMedium`, `iconSizeLarge`
+- `spacingNone`, `spacingXXS`, `spacingXS`, `spacingSNudge`, `spacingS`, `spacingMNudge`, `spacingM`, `spacingL`, `spacingXL`, `spacingXXL`, `spacingXXXL`
+- `borderRadiusNone`, `borderRadiusXSmall`, `borderRadiusSmall`, `borderRadiusMedium`, `borderRadiusLarge`, `borderRadiusXLarge`, `borderRadiusCircular`
+- `cornerShapeSmooth`
+- `strokeWidthThin`, `strokeWidthThick`, `strokeWidthThicker`
+- `durationUltraFast`, `durationFaster`, `durationFast`, `durationNormal`, `durationSlow`
+- `curveEasyEase`, `curveDecelerate`, `curveAccelerate`
+
+## Themes
+
+`alpzenLightTheme` and `alpzenDarkTheme` are ready to use. For an own brand, pass 16 shades from dark to light:
+
+```tsx
+import { createDarkTheme, createLightTheme, type BrandVariants } from '@alpzen/react-components';
+
+const brand: BrandVariants = {
+  10: '#071b2e',
+  20: '#0a2946',
+  30: '#0c375f',
+  40: '#0d4579',
+  50: '#0e5290',
+  60: '#0e5fa6',
+  70: '#0e6aba',
+  80: '#0f74cc',
+  90: '#1a87e6',
+  100: '#3f9beb',
+  110: '#64aff0',
+  120: '#89c3f4',
+  130: '#a9d3f7',
+  140: '#c4e1fa',
+  150: '#d5e9fb',
+  160: '#e5f1fc',
+};
+export const light = createLightTheme(brand);
+export const dark = createDarkTheme(brand);
+```
+
+White text sits on step 80, so it needs a contrast of at least 4.5 to white.
+
+# Components
+
+Props marked as required have to be set, all others are optional.
+
+## AlpzenProvider
+
+```tsx
+// Can be nested, for example for a dark area. Theme, density and direction are inherited.
+return (
+  <AlpzenProvider theme={alpzenDarkTheme} density="compact">
+    <Button>Dark and compact</Button>
+  </AlpzenProvider>
+);
+```
+
+**<AlpzenProvider>** Provides the theme and text direction to all components inside. Also takes the native props of `HTMLDivElement`.
+
+- `theme: PartialTheme` Merged over the theme of the parent provider, so nested themes can be partial.
+- `density: 'compact' | 'comfortable' | 'spacious'` Size and spacing of all components. Inherited from the parent provider, `comfortable` by default. Wins over the same tokens in `theme`.
+- `dir: 'ltr' | 'rtl'` Text direction. Inherited from the parent provider, `ltr` by default.
+
+## Accordion
+
+```tsx
+return (
+  <Accordion collapsible defaultOpenItems="shipping">
+    <AccordionItem value="shipping">
+      <AccordionHeader as="h3">Shipping</AccordionHeader>
+      <AccordionPanel>Within two days.</AccordionPanel>
+    </AccordionItem>
+    <AccordionItem value="returns">
+      <AccordionHeader as="h3">Returns</AccordionHeader>
+      <AccordionPanel>Free for 30 days.</AccordionPanel>
+    </AccordionItem>
+  </Accordion>
+);
+```
+
+**<Accordion>** Sections that open and close. Also takes the native props of `HTMLDivElement`.
+
+- `appearance: 'divided' | 'cards'` (default 'divided')
+- `multiple: boolean` (default false) Allows several open items.
+- `collapsible: boolean` (default false) Allows closing the last open item.
+- `openItems: string | string[]` Open items, controlled.
+- `defaultOpenItems: string | string[]` Initially open items, uncontrolled.
+- `onToggle: (event: MouseEvent<HTMLButtonElement>, data: { value: string; openItems: string[] }) => void` Called when a header is clicked, with the values of the open items.
+
+**<AccordionItem>** One section with an `AccordionHeader` and an `AccordionPanel`. Also takes the native props of `HTMLDivElement`.
+
+- `value: string` (required) Identifies the item in its `Accordion`.
+- `disabled: boolean` (default false)
+
+**<AccordionPanel>** Content of an `AccordionItem`. Stays mounted while closed, so it keeps its state. Also takes the native props of `HTMLDivElement`.
+
+**<AccordionHeader>** Title that opens and closes its `AccordionItem`. Also takes the native props of `HTMLDivElement`.
+
+- `children: ReactNode` Text of the header.
+- `as: 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'` (default 'div') Use the heading level that fits the page.
+- `icon: Slot<'span'>` Icon before the text.
+- `expandIcon: Slot<'span'>` Icon that shows whether the item is open.
+- `button: Slot<'button'>` The button that opens and closes the item.
+
+## Avatar
+
+```tsx
+return (
+  <>
+    <Avatar name="Anna Keller" image={{ src: '/anna.jpg' }} />
+    <Avatar name="Nordwand AG" shape="rounded" color="brand" />
+  </>
+);
+```
+
+**<Avatar>** Picture or initials of a person or company. Also takes the native props of `HTMLSpanElement`.
+
+- `name: string` Person or company. Provides the initials and the name for screen readers.
+- `image: Slot<'img'>` Picture, for example `{ src: '/anna.jpg' }`. The initials show until it has loaded.
+- `initials: Slot<'span'>` Replaces the initials made from `name`, or shows an icon.
+- `size: 'small' | 'medium' | 'large' | 'extra-large'` (default 'medium')
+- `shape: 'circular' | 'rounded'` (default 'circular') Use `rounded` for things that are not persons, such as companies.
+- `color: 'neutral' | 'brand'` (default 'neutral')
+
+## Badge
+
+```tsx
+return <Badge color="success">Paid</Badge>;
+```
+
+**<Badge>** Short status or count, such as "Paid" or "+4.3%". Also takes the native props of `HTMLSpanElement`.
+
+- `appearance: 'tint' | 'filled' | 'outline'` (default 'tint')
+- `color: 'neutral' | 'brand' | 'success' | 'warning' | 'danger'` (default 'neutral') Color never carries the meaning alone: always add a text.
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `shape: 'circular' | 'rounded'` (default 'circular')
+- `icon: Slot<'span'>` Icon before the text.
+
+## Breadcrumb
+
+```tsx
+return (
+  <Breadcrumb>
+    <BreadcrumbItem href="/projects">Projects</BreadcrumbItem>
+    <BreadcrumbItem current>Website</BreadcrumbItem>
+  </Breadcrumb>
+);
+```
+
+**<Breadcrumb>** Path to the open page. Contains a `BreadcrumbItem` for every level. Also takes the native props of `HTMLElement`.
+
+**<BreadcrumbItem>** One level of the path. Also takes the native props of `HTMLLIElement`.
+
+- `href: string` Address of the level.
+- `current: boolean` (default false) The page that is open, which is the last item. It is not a link.
+- `link: Slot<typeof Link>` More props for the link, such as `onClick`. A function as `children` renders the link of a router: `link={{ children: (_, props) => <RouterLink {...props} to="/" /> }}`.
+
+## Button
+
+```tsx
+return (
+  <>
+    <Button appearance="primary">Save</Button>
+    <Button icon={<MoreIcon />} aria-label="More" appearance="subtle" />
+    <Button as="a" href="/docs">
+      Docs
+    </Button>
+  </>
+);
+```
+
+**<Button>** Triggers an action. With `as="a"` it navigates and looks like a button.
+
+- `appearance: 'secondary' | 'primary' | 'outline' | 'subtle' | 'transparent'` (default 'secondary') Visual emphasis.
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `shape: 'rounded' | 'circular' | 'square'` (default 'rounded')
+- `icon: Slot<'span'>` Icon next to the text. A button with only an icon needs an `aria-label`.
+- `iconPosition: 'before' | 'after'` (default 'before')
+- `disabled: boolean` (default false) Disables the button and removes it from the tab order.
+- `disabledFocusable: boolean` (default false) Disables the button but keeps it focusable, e.g. to explain why.
+- `as: 'button' | 'a'`
+
+## Card
+
+```tsx
+return (
+  <Card as="section">
+    <CardHeader
+      header={{ as: 'h2', children: 'Invoice 1042' }}
+      description="Nordwand AG"
+      action={<Button icon={<MoreIcon />} aria-label="More" appearance="subtle" />}
+    />
+    CHF 4’200
+    <CardFooter>
+      <Button>Send reminder</Button>
+    </CardFooter>
+  </Card>
+);
+```
+
+**<Card>** Raised surface that groups related content. With `as="a"` the whole card is a link. Also takes the native props of `HTMLElement`.
+
+- `appearance: 'filled' | 'outline' | 'sunken' | 'subtle'` (default 'filled') `sunken` groups content inside another card.
+- `size: 'small' | 'medium' | 'large'` (default 'medium') Inner padding.
+- `as: 'div' | 'section' | 'article' | 'li' | 'a'`
+
+**<CardFooter>** Row of actions at the bottom of a card. Also takes the native props of `HTMLDivElement`.
+
+**<CardHeader>** Title, description and actions at the top of a card. Also takes the native props of `HTMLDivElement`.
+
+- `image: Slot<'div'>` Icon, avatar or image before the texts.
+- `header: Slot<'div', 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'>` Title. Use `{ as: 'h2', children: … }` to make it a heading.
+- `description: Slot<'div'>` Second line below the title.
+- `action: Slot<'div'>` Buttons at the end of the header.
+
+## Checkbox
+
+```tsx
+const [accepted, setAccepted] = useState(false);
+return (
+  <Checkbox
+    label="I accept the terms"
+    checked={accepted}
+    onChange={(_, data) => setAccepted(data.checked === true)}
+  />
+);
+```
+
+**<Checkbox>** Turns an option on or off, or selects several from a list. Also takes the native props of `HTMLInputElement`.
+
+- `checked: boolean | 'mixed'` `mixed` stands for a group of which only a part is selected.
+- `defaultChecked: boolean | 'mixed'` State at the start, if the checkbox keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLInputElement>, data: { checked: boolean }) => void` Called when the visitor changes the checkbox. The new state is in `data.checked`.
+- `label: Slot<'label'>` Text next to the control. Without it, use a `Field` or `aria-label`.
+- `labelPosition: 'before' | 'after'` (default 'after')
+- `size: 'medium' | 'large'` (default 'medium')
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `input: Slot<'input'>` The native input. Receives the `ref` and all other props.
+- `indicator: Slot<'span'>` The visible box, circle or track.
+
+## Dialog
+
+```tsx
+// DialogTrigger opens the dialog outside of the surface, and closes it inside.
+return (
+  <Dialog>
+    <DialogTrigger>
+      <Button>Delete</Button>
+    </DialogTrigger>
+    <DialogSurface>
+      <DialogBody>
+        <DialogTitle>Delete invoice?</DialogTitle>
+        <DialogContent>This cannot be undone.</DialogContent>
+        <DialogActions>
+          <DialogTrigger>
+            <Button>Cancel</Button>
+          </DialogTrigger>
+          <DialogTrigger>
+            <Button appearance="primary">Delete</Button>
+          </DialogTrigger>
+        </DialogActions>
+      </DialogBody>
+    </DialogSurface>
+  </Dialog>
+);
+```
+
+**<Dialog>** Window above the page that has to be closed before anything else can be used.
+
+- `children: ReactNode` (required) A `DialogSurface`, and a `DialogTrigger` unless the dialog is opened with `open`.
+- `open: boolean` Whether the dialog is open, if you keep the state yourself.
+- `defaultOpen: boolean` Whether the dialog is open at the start, if it keeps its own state.
+- `onOpenChange: (event: SyntheticEvent, data: { open: boolean }) => void` Called when the dialog wants to open or close. The new state is in `data.open`.
+- `modalType: 'modal' | 'alert'` (default 'modal') An `alert` needs a decision: a click next to it does not close it.
+
+**<DialogTrigger>** Opens or closes the dialog when its child is clicked.
+
+- `children: ReactElement` (required) One element, such as a `Button`.
+- `action: 'open' | 'close'` (default 'close' on the surface of the dialog, otherwise 'open')
+
+**<DialogActions>** Buttons at the end of the dialog. Also takes the native props of `HTMLDivElement`.
+
+**<DialogBody>** Arranges title, content and actions. Only the content scrolls. Also takes the native props of `HTMLDivElement`.
+
+**<DialogContent>** Text or fields of the dialog. Scrolls if there is not enough space. Also takes the native props of `HTMLDivElement`.
+
+**<DialogTitle>** Names the dialog, also for screen readers. Also takes the native props of `HTMLHeadingElement`.
+
+- `action: ReactNode` Button at the end of the title, usually to close the dialog.
+
+**<DialogSurface>** The window itself. Contains a `DialogBody`, or a `<form>` with one. The first field or action gets the focus, or the element with `data-autofocus`. Also takes the native props of `HTMLDialogElement`.
+
+## Divider
+
+```tsx
+return <Divider>or</Divider>;
+```
+
+**<Divider>** Thin line between groups, optionally with a text such as "or". Prefer spacing where it is enough. Also takes the native props of `HTMLDivElement`.
+
+- `vertical: boolean` (default false) Between things next to each other. The parent needs a height or `display: flex`.
+- `alignContent: 'start' | 'center' | 'end'` (default 'center') Place of the text, if there is one.
+
+## Field
+
+```tsx
+const [email, setEmail] = useState('');
+const invalid = email !== '' && !email.includes('@');
+return (
+  <Field
+    label="Email"
+    hint="We send the invoice there."
+    required
+    validationMessage={invalid ? 'Enter an address like name@example.com' : undefined}
+  >
+    <Input type="email" value={email} onChange={(_, data) => setEmail(data.value)} />
+  </Field>
+);
+```
+
+**<Field>** Adds a label, help and validation to one control and connects them for screen readers. Also takes the native props of `HTMLDivElement`.
+
+- `children: ReactNode | ((controlProps: FieldControlProps) => ReactNode)` One control. Pass a function to connect a control that is not from this library.
+- `label: Slot<'label'>` Label above the control. The field connects it to the control.
+- `hint: Slot<'div'>` Help that is always visible.
+- `validationMessage: Slot<'div'>` Result of the validation, shown below the control.
+- `validationIcon: Slot<'span'>` Icon before the validation message. Pass `null` to remove it.
+- `validationState: 'none' | 'error' | 'warning' | 'success'` (default 'error' with a validation message, otherwise 'none')
+- `required: boolean` Marks the label and makes the control required.
+- `orientation: 'vertical' | 'horizontal'` (default 'vertical') Position of the label.
+
+## Input
+
+```tsx
+const [query, setQuery] = useState('');
+return (
+  <Input
+    type="search"
+    aria-label="Search invoices"
+    value={query}
+    onChange={(_, data) => setQuery(data.value)}
+  />
+);
+```
+
+**<Input>** Single-line text field. Needs a `Field`, `<label>` or `aria-label`. Also takes the native props of `HTMLInputElement`.
+
+- `appearance: 'outline' | 'filled'` (default 'outline')
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `contentBefore: Slot<'span'>` Icon or text before the value.
+- `contentAfter: Slot<'span'>` Icon, text or button after the value.
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `input: Slot<'input'>` The native input. Receives the `ref` and all other props.
+- `type: 'text' | 'email' | 'number' | 'password' | 'search' | 'tel' | 'url'` (default 'text') Kind of text. It decides the keyboard on phones.
+- `value: string` Current text, if you keep the state yourself.
+- `defaultValue: string` Text at the start, if the input keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLInputElement>, data: { value: string }) => void` Called on every change. The new text is in `data.value`.
+
+## Link
+
+```tsx
+return (
+  <p>
+    Read the <Link href="/terms">terms</Link>.
+  </p>
+);
+```
+
+**<Link>** Leads to another page. With `as="button"`, an action that looks like a link.
+
+- `appearance: 'default' | 'subtle'` (default 'default') `subtle` has the color of secondary text.
+- `underline: 'always' | 'hover'` (default 'always') Use `hover` only where it is clear that everything is a link, such as in a navigation. In a text, color alone does not show a link to everyone.
+- `as: 'a' | 'button'`
+
+## Menu
+
+```tsx
+return (
+  <Menu>
+    <MenuTrigger>
+      <Button icon={<MoreIcon />} aria-label="More" appearance="subtle" />
+    </MenuTrigger>
+    <MenuPopover>
+      <MenuItem onClick={() => console.log('edit')}>Edit</MenuItem>
+      <MenuDivider />
+      <MenuItem color="danger" onClick={() => console.log('delete')}>
+        Delete
+      </MenuItem>
+    </MenuPopover>
+  </Menu>
+);
+```
+
+**<Menu>** Actions that open from a button.
+
+- `children: ReactNode` (required) A `MenuTrigger` and a `MenuPopover`.
+- `open: boolean` Whether the menu is open, if you keep the state yourself.
+- `defaultOpen: boolean` Whether the menu is open at the start, if it keeps its own state.
+- `onOpenChange: (event: MenuOpenChangeEvent, data: { open: boolean }) => void` Called when the menu wants to open or close. The new state is in `data.open`.
+- `positioning: 'before' | 'after' | 'above' | 'above-start' | 'above-end' | 'below' | 'below-start' | 'below-end'` (default 'below-start')
+
+**<MenuTrigger>** Opens the menu with a click or the arrow keys.
+
+- `children: ReactElement` (required) One element that can have a `ref`, such as a `Button`.
+
+**<MenuDivider>** Line between two groups of items. Also takes the native props of `HTMLDivElement`.
+
+**<MenuGroup>** Items that belong together, with a title. Also takes the native props of `HTMLDivElement`.
+
+- `header: ReactNode` (required) Title of the group.
+
+**<MenuItem>** One action of a menu. Closes the menu, unless `onClick` calls `event.preventDefault()`. Also takes the native props of `HTMLButtonElement`.
+
+- `icon: Slot<'span'>` Icon before the text.
+- `secondaryContent: Slot<'span'>` Text at the end, for example a keyboard shortcut.
+- `color: 'neutral' | 'danger'` (default 'neutral') `danger` is for actions that delete something.
+- `disabled: boolean` Stays reachable with the keyboard.
+- `persistOnClick: boolean` Keeps the menu open after a click.
+
+**<MenuPopover>** List of `MenuItem`s, optionally in `MenuGroup`s. Also takes the native props of `HTMLDivElement`.
+
+## MessageBar
+
+```tsx
+const [visible, setVisible] = useState(true);
+if (!visible) return null;
+return (
+  <MessageBar
+    intent="warning"
+    title="Your trial ends in 3 days."
+    actions={
+      <Button size="small" appearance="outline">
+        Upgrade
+      </Button>
+    }
+    onDismiss={() => setVisible(false)}
+  >
+    After that, your projects are read-only.
+  </MessageBar>
+);
+```
+
+**<MessageBar>** Message about a page or a part of it, which stays there. For a short feedback, use a toast. Also takes the native props of `HTMLDivElement`.
+
+- `intent: 'info' | 'success' | 'warning' | 'error'` (default 'info') Color and icon. Never carries the meaning alone: the text has to say it too.
+- `title: Slot<'div'>` Short summary in bold before the message.
+- `icon: Slot<'span'>` Replaces the icon of the intent. Pass `null` to remove it.
+- `actions: Slot<'div'>` Small `Button`s with the appearance `outline`, or a `Link`.
+- `onDismiss: () => void` Called by the dismiss button, which only shows with this handler.
+- `dismissLabel: string` (default 'Dismiss') Accessible name of the dismiss button.
+- `dismissButton: Slot<typeof Button>` Changes the dismiss button.
+
+## Popover
+
+```tsx
+return (
+  <Popover>
+    <PopoverTrigger>
+      <Button>Filter</Button>
+    </PopoverTrigger>
+    <PopoverSurface aria-label="Filter">
+      <Checkbox label="Only open invoices" />
+    </PopoverSurface>
+  </Popover>
+);
+```
+
+**<Popover>** Small area next to a button, for example with filters. The page stays usable. For a list of actions use `Menu`, for a short explanation `Tooltip`.
+
+- `children: ReactNode` (required) A `PopoverTrigger` and a `PopoverSurface`.
+- `open: boolean` Whether the popover is open, if you keep the state yourself.
+- `defaultOpen: boolean` Whether the popover is open at the start, if it keeps its own state.
+- `onOpenChange: (event: PopoverOpenChangeEvent, data: { open: boolean }) => void` Called when the popover wants to open or close. The new state is in `data.open`.
+- `positioning: 'before' | 'after' | 'above' | 'above-start' | 'above-end' | 'below' | 'below-start' | 'below-end'` (default 'below-start')
+
+**<PopoverTrigger>** Opens and closes the popover when its child is clicked.
+
+- `children: ReactElement` (required) One element that can have a `ref`, such as a `Button`.
+
+**<PopoverSurface>** Content of the popover. The first field or button gets the focus. Also takes the native props of `HTMLDivElement`.
+
+## ProgressBar
+
+```tsx
+return <ProgressBar aria-label="Upload" value={0.6} />;
+```
+
+**<ProgressBar>** Shows how much of something longer is done, such as an upload. Also takes the native props of `HTMLDivElement`.
+
+- `value: number` How much is done, from 0 to `max`. Without it, the bar only shows that something goes on.
+- `max: number` (default 1)
+- `color: 'brand' | 'success' | 'warning' | 'danger'` (default 'brand') Color never carries the meaning alone: also say it as text.
+- `thickness: 'medium' | 'large'` (default 'medium')
+- `bar: Slot<'div'>` The filled part.
+
+## Radio
+
+```tsx
+const [plan, setPlan] = useState('free');
+return (
+  <Field label="Plan">
+    <RadioGroup value={plan} onChange={(_, data) => setPlan(data.value)}>
+      <Radio value="free" label="Free" />
+      <Radio value="team" label="Team" />
+    </RadioGroup>
+  </Field>
+);
+```
+
+**<Radio>** One option of a `RadioGroup`. Also takes the native props of `HTMLInputElement`.
+
+- `value: string` (required) Value that the `RadioGroup` reports when this option is selected.
+- `checked: boolean` Only without a `RadioGroup`.
+- `defaultChecked: boolean` Only without a `RadioGroup`.
+- `onChange: (event: ChangeEvent<HTMLInputElement>, data: { value: string }) => void` Called when this radio is selected. Usually `onChange` of the `RadioGroup` is enough.
+- `label: Slot<'label'>` Text next to the control. Without it, use a `Field` or `aria-label`.
+- `labelPosition: 'before' | 'after'` (default 'after')
+- `size: 'medium' | 'large'` (default 'medium')
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `input: Slot<'input'>` The native input. Receives the `ref` and all other props.
+- `indicator: Slot<'span'>` The visible box, circle or track.
+
+**<RadioGroup>** Choice of exactly one `Radio`. Also takes the native props of `HTMLDivElement`.
+
+- `value: string` Value of the selected radio, if you keep the state yourself.
+- `defaultValue: string` Value selected at the start, if the group keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLInputElement>, data: { value: string }) => void` Called when the visitor selects a radio. Its value is in `data.value`.
+- `name: string` Name in a form. Generated by default.
+- `disabled: boolean` Disables all radios.
+- `required: boolean` One radio has to be selected. A `Field` around the group sets it too.
+- `layout: 'vertical' | 'horizontal'` (default 'vertical')
+
+## Select
+
+```tsx
+const [country, setCountry] = useState('ch');
+return (
+  <Field label="Country">
+    <Select value={country} onChange={(_, data) => setCountry(data.value)}>
+      <option value="ch">Switzerland</option>
+      <option value="de">Germany</option>
+    </Select>
+  </Field>
+);
+```
+
+**<Select>** Native choice of one `<option>`. Needs a `Field`, `<label>` or `aria-label`. Also takes the native props of `HTMLSelectElement`.
+
+- `appearance: 'outline' | 'filled'` (default 'outline')
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `icon: Slot<'span'>` Arrow after the value.
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `select: Slot<'select'>` The native select. Receives the `ref` and all other props.
+- `value: string` Selected value, if you keep the state yourself.
+- `defaultValue: string` Selected value at the start, if the select keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLSelectElement>, data: { value: string }) => void` Called when the visitor selects an option. Its value is in `data.value`.
+
+## Skeleton
+
+```tsx
+return (
+  <Skeleton aria-label="Loading customer">
+    <SkeletonItem shape="circle" width={40} />
+    <SkeletonItem width="60%" />
+  </Skeleton>
+);
+```
+
+**<Skeleton>** Tells screen readers that the content inside is loading. Contains a `SkeletonItem` for each part that will appear, in your own layout. Also takes the native props of `HTMLDivElement`.
+
+**<SkeletonItem>** Placeholder for a line of text, an image or a button. Also takes the native props of `HTMLDivElement`.
+
+- `shape: 'text' | 'rectangle' | 'circle'` (default 'text') `text` is as high as one line of the text around it, so nothing moves when the text arrives.
+- `width: CSSProperties['width']` (default '100%', or 32 for a circle) A number is in pixels.
+- `height: CSSProperties['height']` For `rectangle`. A circle is as high as it is wide.
+
+## Spinner
+
+```tsx
+return (
+  <>
+    <Spinner label="Loading invoices" />
+    <Button
+      appearance="primary"
+      disabledFocusable
+      icon={<Spinner size="small" color="inherit" />}
+    >
+      Saving
+    </Button>
+  </>
+);
+```
+
+**<Spinner>** Shows that something is going on, such as saving. For content that loads, use `Skeleton`. Also takes the native props of `HTMLSpanElement`.
+
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `color: 'brand' | 'inherit'` (default 'brand') Use `inherit` on a colored fill, such as in a primary button.
+- `label: Slot<'span'>` Visible text that says what is loading. Without it, set `aria-label`.
+- `labelPosition: 'after' | 'below'` (default 'after')
+- `indicator: Slot<'span'>` The turning circle.
+
+## Switch
+
+```tsx
+const [enabled, setEnabled] = useState(true);
+return (
+  <Switch
+    label="Email notifications"
+    checked={enabled}
+    onChange={(_, data) => setEnabled(data.checked)}
+  />
+);
+```
+
+**<Switch>** Turns a setting on or off, with immediate effect. Also takes the native props of `HTMLInputElement`.
+
+- `checked: boolean` Current state, if you keep it yourself.
+- `defaultChecked: boolean` State at the start, if the switch keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLInputElement>, data: { checked: boolean }) => void` Called when the visitor turns the switch. The new state is in `data.checked`.
+- `label: Slot<'label'>` Text next to the control. Without it, use a `Field` or `aria-label`.
+- `labelPosition: 'before' | 'after'` (default 'after')
+- `size: 'medium' | 'large'` (default 'medium')
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `input: Slot<'input'>` The native input. Receives the `ref` and all other props.
+- `indicator: Slot<'span'>` The visible box, circle or track.
+
+## Table
+
+```tsx
+return (
+  <Table aria-label="Invoices">
+    <TableHeader>
+      <TableRow>
+        <TableHeaderCell>Customer</TableHeaderCell>
+        <TableHeaderCell align="end">Amount</TableHeaderCell>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell>Nordwand AG</TableCell>
+        <TableCell align="end">CHF 4’200</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+);
+```
+
+**<Table>** Table for structured data. Needs a `<caption>`, `aria-label` or `aria-labelledby`. Also takes the native props of `HTMLTableElement`.
+
+- `size: 'small' | 'medium'` (default 'medium') Row height.
+
+**<TableBody>** Contains a `TableRow` for each entry. Also takes the native props of `HTMLTableSectionElement`.
+
+**<TableCell>** One value. Also takes the native props of `HTMLTableCellElement`.
+
+- `align: 'center' | 'start' | 'end'` (default 'start') Use `end` for numbers.
+
+**<TableHeader>** Contains the `TableRow` with the column headers. Also takes the native props of `HTMLTableSectionElement`.
+
+**<TableRow>** One row with `TableCell`s, or with `TableHeaderCell`s in the header. Also takes the native props of `HTMLTableRowElement`.
+
+**<TableHeaderCell>** Column header. With `onSort` it becomes a button that asks for a new sort direction. Also takes the native props of `HTMLTableCellElement`.
+
+- `align: 'center' | 'start' | 'end'` (default 'start') Use `end` for numbers.
+- `sortDirection: 'ascending' | 'descending'` Current sort direction. Leave it out when the table is sorted by another column.
+- `onSort: (event: MouseEvent<HTMLButtonElement>, data: { sortDirection: 'ascending' | 'descending' }) => void` Makes the header a button. The table does not sort by itself: sort the rows here.
+- `button: Slot<'button'>` Button of a sortable header.
+- `sortIcon: Slot<'span'>` Icon of a sortable header.
+
+## Tabs
+
+```tsx
+const [view, setView] = useState('overview');
+return (
+  <>
+    <TabList
+      aria-label="Project"
+      selectedValue={view}
+      onTabSelect={(_, data) => setView(data.value)}
+    >
+      <Tab id="tab-overview" value="overview" aria-controls="panel">
+        Overview
+      </Tab>
+      <Tab id="tab-members" value="members" aria-controls="panel">
+        Members
+      </Tab>
+    </TabList>
+    <div id="panel" role="tabpanel" aria-labelledby={`tab-${view}`} tabIndex={0}>
+      {view === 'overview' ? 'Overview' : 'Members'}
+    </div>
+  </>
+);
+```
+
+**<Tab>** One tab of a `TabList`. Also takes the native props of `HTMLButtonElement`.
+
+- `value: string` (required) Identifies the tab in its `TabList`.
+- `icon: Slot<'span'>` Icon before the text.
+
+**<TabList>** Switches between views. Needs an `aria-label`. Connect each `Tab` with `aria-controls` to an element with `role="tabpanel"`. Also takes the native props of `HTMLDivElement`.
+
+- `appearance: 'underline' | 'segmented'` (default 'underline')
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `vertical: boolean` (default false) Stacks the tabs.
+- `selectedValue: string` Value of the selected tab, controlled.
+- `defaultSelectedValue: string` Value of the initially selected tab, uncontrolled.
+- `onTabSelect: (event: SyntheticEvent, data: { value: string }) => void` Called when the visitor selects a tab. Its value is in `data.value`.
+- `selectTabOnFocus: boolean` Selects tabs already with the arrow keys. Use it if the panels show instantly.
+- `indicator: Slot<'span'>` Moving highlight of the selected tab.
+
+## Textarea
+
+```tsx
+return (
+  <Field label="Message">
+    <Textarea rows={4} />
+  </Field>
+);
+```
+
+**<Textarea>** Multi-line text field. Needs a `Field`, `<label>` or `aria-label`. Also takes the native props of `HTMLTextAreaElement`.
+
+- `appearance: 'outline' | 'filled'` (default 'outline')
+- `size: 'small' | 'medium' | 'large'` (default 'medium')
+- `resize: 'none' | 'horizontal' | 'vertical' | 'both'` (default 'vertical') Direction in which the user can change the size.
+- `root: Slot<'span'>` Outer element. Receives `className` and `style`.
+- `textarea: Slot<'textarea'>` The native textarea. Receives the `ref` and all other props.
+- `value: string` Current text, if you keep the state yourself.
+- `defaultValue: string` Text at the start, if the textarea keeps its own state.
+- `onChange: (event: ChangeEvent<HTMLTextAreaElement>, data: { value: string }) => void` Called on every change. The new text is in `data.value`.
+
+## Toast
+
+```tsx
+// Needs a ToastProvider around the app.
+const { showToast } = useToastController();
+const remove = () =>
+  showToast({
+    intent: 'success',
+    title: 'Invoice deleted',
+    action: (
+      <Button size="small" onClick={() => showToast({ title: 'Invoice restored' })}>
+        Undo
+      </Button>
+    ),
+  });
+return <Button onClick={remove}>Delete</Button>;
+```
+
+**<Toast>** Looks of one message. To show it above the page, use `useToastController`. Also takes the native props of `HTMLDivElement`.
+
+- `intent: 'info' | 'success' | 'warning' | 'error'` (default 'info') Color and icon. Never carries the meaning alone: the title has to say it too.
+- `title: Slot<'div'>` (required) What happened, in a few words.
+- `body: Slot<'div'>` More about it, below the title.
+- `icon: Slot<'span'>` Replaces the icon of the intent, for example with a `Spinner`. Pass `null` to remove it.
+- `action: Slot<'div'>` A small `Button`, such as "Undo". A click also dismisses the toast, unless its handler calls `event.preventDefault()`.
+- `dismissButton: Slot<typeof Button>` Shown when the toast can be dismissed. Pass `null` to remove it.
+- `dismissLabel: string` (default 'Dismiss') Accessible name of the dismiss button.
+- `onDismiss: () => void` Called by the dismiss button and after a click on the action.
+
+**useToastController()** Shows and dismisses toasts. The functions never change, so they are safe in dependencies.
+
+- `showToast: (options: ToastOptions) => string` Shows a toast and returns its id. Takes the props of `Toast`, an `id` to replace an open toast, and a `timeout` in milliseconds: 5000 by default, 0 to keep it, as for errors and toasts with an action.
+- `dismissToast: (id: string) => void` Closes the toast with this id.
+- `dismissAllToasts: () => void` Closes all toasts.
+
+**<ToastProvider>** Shows the toasts of all components inside. Place it once, inside the `AlpzenProvider`.
+
+- `children: ReactNode` (required) The app, or the part of it that shows toasts.
+- `position: 'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end'` (default 'bottom-end')
+- `limit: number` (default 3) How many toasts are visible. Older ones wait until there is space again.
+- `label: string` (default 'Notifications') Name of the area with the toasts, for screen readers.
+- `dismissLabel: string` (default 'Dismiss') Accessible name of the dismiss buttons.
+
+## Tooltip
+
+```tsx
+// With relationship="label", the tooltip names the button. No aria-label is needed.
+return (
+  <Tooltip content="More actions" relationship="label">
+    <Button icon={<MoreIcon />} appearance="subtle" />
+  </Tooltip>
+);
+```
+
+**<Tooltip>** Short text about an element, shown on hover and keyboard focus.
+
+- `children: ReactElement` (required) One element that can have a `ref` and be focused, such as a `Button`.
+- `content: Slot<'div'>` (required) The short text.
+- `relationship: 'label' | 'description' | 'inaccessible'` (required) What the tooltip is for screen readers: the `label` of an icon button, a `description` in addition to the visible label, or `inaccessible` when the page already says the same.
+- `positioning: 'before' | 'after' | 'above' | 'above-start' | 'above-end' | 'below' | 'below-start' | 'below-end'` (default 'above')
+- `showDelay: number` (default 250) Milliseconds until the tooltip appears under the pointer.
+- `hideDelay: number` (default 150) Milliseconds to move the pointer onto the tooltip.
+- `visible: boolean` Whether the tooltip shows, if you keep the state yourself.
+- `defaultVisible: boolean` Whether the tooltip shows at the start, if it keeps its own state.
+- `onVisibleChange: (event: SyntheticEvent | KeyboardEvent | undefined, data: { visible: boolean }, ) => void` Called when the tooltip wants to show or hide. The new state is in `data.visible`.
