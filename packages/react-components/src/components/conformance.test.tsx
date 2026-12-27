@@ -13,7 +13,7 @@ interface Example {
   wrap?: (element: ReactNode) => ReactNode;
 }
 
-const { Accordion, AccordionItem, Dialog, Menu, TabList } = library;
+const { Accordion, AccordionItem, Dialog, Menu, Popover, TabList } = library;
 const inDialog = { wrap: (element) => <Dialog defaultOpen>{element}</Dialog> } satisfies Example;
 const inMenu = { wrap: (element) => <Menu defaultOpen>{element}</Menu> } satisfies Example;
 const inTable = (Row: 'thead' | 'tbody', cell: boolean) =>
@@ -67,6 +67,7 @@ const examples: Record<string, Example> = {
   MenuItem: inMenu,
   MenuPopover: inMenu,
   MessageBar: {},
+  PopoverSurface: { wrap: (element) => <Popover defaultOpen>{element}</Popover> },
   Radio: { props: { value: 'a' } },
   RadioGroup: {},
   Select: {},

@@ -235,3 +235,43 @@ test.describe('toast', () => {
     expect(box.width).toBe(288);
   });
 });
+
+test.describe('popover', () => {
+  for (const dir of ['ltr', 'rtl']) {
+    test(`opens at its trigger and closes when the keyboard leaves, ${dir}`, async ({ page }) => {
+      await openStory(page, 'components-popover--default', { dir });
+      const trigger = page.getByRole('button', { name: 'Filter' });
+      await trigger.click();
+      const surface = page.getByRole('dialog', { name: 'Filter' });
+      await expect(page.getByRole('textbox', { name: 'Customer' })).toBeFocused();
+      await expect
+        .poll(async () => {
+          const [a, b] = [(await trigger.boundingBox())!, (await surface.boundingBox())!];
+          const start = dir === 'ltr' ? b.x - a.x : a.x + a.width - (b.x + b.width);
+          return [Math.round(Math.abs(start)), Math.round(b.y - a.y - a.height)];
+        })
+        .toEqual([0, 6]);
+
+      await page.keyboard.press('Escape');
+      await expect(surface).toBeHidden();
+      await expect(trigger).toBeFocused();
+
+      await trigger.click();
+      await page.getByRole('button', { name: 'Apply' }).focus();
+      await page.getByRole('button', { name: 'Export' }).focus();
+      await expect(surface).toBeHidden();
+      await expect(page.getByRole('button', { name: 'Export' })).toBeFocused();
+    });
+  }
+
+  test('stays open while it is used and closes with a click elsewhere', async ({ page }) => {
+    await openStory(page, 'components-popover--default');
+    await page.getByRole('button', { name: 'Filter' }).click();
+    const surface = page.getByRole('dialog');
+    await page.getByText('Only open invoices').click();
+    await expect(page.getByRole('checkbox')).toBeChecked();
+    await expect(surface).toBeVisible();
+    await page.mouse.click(900, 600);
+    await expect(surface).toBeHidden();
+  });
+});

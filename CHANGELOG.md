@@ -13,6 +13,6 @@ First release.
 - **Forms:** Button, Checkbox, Field, Input, Radio, Select, Switch, Textarea
 - **Content:** Accordion, Avatar, Badge, Card, Divider, Table
 - **Navigation:** Breadcrumb, Link, Tabs
-- **Overlays:** Dialog, Menu, Tooltip
+- **Overlays:** Dialog, Menu, Popover, Tooltip
 - **Feedback:** MessageBar, Skeleton, Spinner, Toast
 - **Utilities:** slots, controlled state, focus, hover and press styles for your own components

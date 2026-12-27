@@ -27,6 +27,7 @@ export * from './components/Input/index.js';
 export * from './components/Link/index.js';
 export * from './components/Menu/index.js';
 export * from './components/MessageBar/index.js';
+export * from './components/Popover/index.js';
 export * from './components/Radio/index.js';
 export * from './components/Select/index.js';
 export * from './components/Skeleton/index.js';

@@ -1,11 +1,12 @@
 'use client';
 
 import { makeStyles, mergeClasses } from '@griffel/react';
-import { forwardRef, useEffect, useRef } from 'react';
+import { forwardRef, useCallback, useRef } from 'react';
 import type { ComponentPropsWithoutRef, KeyboardEvent } from 'react';
 import { tokens } from '../../theme/index.js';
 import { useIsomorphicLayoutEffect, useMergedRefs } from '../../utilities/index.js';
 import { appear, floatingSurface, popoverReset } from '../shared/floatingStyles.js';
+import { useOutsidePress } from '../shared/useOutsidePress.js';
 import { usePopover } from '../shared/usePopover.js';
 import { useMenuContext } from './MenuContext.js';
 
@@ -78,16 +79,11 @@ const OpenMenu = ({
     (item ?? popoverRef.current)?.focus({ preventScroll: true });
   }, [popoverRef, focusOnOpenRef]);
 
-  useEffect(() => {
-    const listener = (event: PointerEvent) => {
-      const path = event.composedPath();
-      if (![popoverRef.current, triggerRef.current].some((node) => node && path.includes(node))) {
-        setOpen(event, false);
-      }
-    };
-    document.addEventListener('pointerdown', listener, true);
-    return () => document.removeEventListener('pointerdown', listener, true);
-  }, [popoverRef, triggerRef, setOpen]);
+  useOutsidePress(
+    popoverRef,
+    triggerRef,
+    useCallback((event) => setOpen(event, false), [setOpen]),
+  );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
