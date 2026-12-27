@@ -68,6 +68,7 @@ const examples: Record<string, Example> = {
   MenuPopover: inMenu,
   MessageBar: {},
   PopoverSurface: { wrap: (element) => <Popover defaultOpen>{element}</Popover> },
+  ProgressBar: {},
   Radio: { props: { value: 'a' } },
   RadioGroup: {},
   Select: {},

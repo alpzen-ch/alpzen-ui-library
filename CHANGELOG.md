@@ -14,5 +14,5 @@ First release.
 - **Content:** Accordion, Avatar, Badge, Card, Divider, Table
 - **Navigation:** Breadcrumb, Link, Tabs
 - **Overlays:** Dialog, Menu, Popover, Tooltip
-- **Feedback:** MessageBar, Skeleton, Spinner, Toast
+- **Feedback:** MessageBar, ProgressBar, Skeleton, Spinner, Toast
 - **Utilities:** slots, controlled state, focus, hover and press styles for your own components
