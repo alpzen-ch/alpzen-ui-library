@@ -3,9 +3,9 @@
 Free and open source React components with the Alpzen design. The API follows the patterns of
 Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyles`.
 
-> Status: early development. The API can still change in every minor version (0.x). Available: Accordion, Badge,
-> Button, Card, Checkbox, Dialog, Field, Input, Menu, Radio, Select,
-> Skeleton, Spinner, Switch, Table, Tabs, Textarea, Toast, Tooltip.
+> Status: early development. The API can still change in every minor version (0.x). Available: Accordion,
+> Badge, Button, Card, Checkbox, Dialog, Field, Input, Menu, Radio, Select, Skeleton, Spinner, Switch,
+> Table, Tabs, Textarea, Toast, Tooltip.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">

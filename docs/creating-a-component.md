@@ -13,6 +13,9 @@ has its own folder in `packages/react-components/src/components`:
 | `Button.test.tsx`    | Behavior, keyboard, ref and axe tests                              |
 | `index.ts`           | Public exports, re-exported in `src/index.ts`                      |
 
+Every component that forwards a ref is also listed in `components/conformance.test.tsx`, which checks the
+rules they all share: ref, class name, style, native props, server rendering and hydration.
+
 Components without slots, such as `TableCell`, can live in a single file.
 
 Add a story in `apps/storybook/stories`. Every story is also a browser test: it is checked with axe and
