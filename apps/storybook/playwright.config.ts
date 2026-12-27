@@ -14,17 +14,27 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     viewport: { width: 1200, height: 760 },
     trace: 'retain-on-failure',
-    launchOptions: {
-      // Draws text independently of the font settings of the machine, so that the screenshots
-      // also match in CI.
-      args: [
-        '--font-render-hinting=none',
-        '--disable-lcd-text',
-        '--disable-font-subpixel-positioning',
-      ],
-    },
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        launchOptions: {
+          // Draws text independently of the font settings of the machine, so that the
+          // screenshots also match in CI.
+          args: [
+            '--font-render-hinting=none',
+            '--disable-lcd-text',
+            '--disable-font-subpixel-positioning',
+          ],
+        },
+      },
+    },
+    // Behavior and accessibility only. Every browser draws text differently.
+    { name: 'firefox', use: { browserName: 'firefox' }, ignoreSnapshots: true },
+    { name: 'webkit', use: { browserName: 'webkit' }, ignoreSnapshots: true },
+  ],
   webServer: {
     command: `vite preview --outDir storybook-static --port ${port} --strictPort`,
     port,

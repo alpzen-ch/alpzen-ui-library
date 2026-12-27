@@ -7,6 +7,23 @@ Fluent UI React v9: a provider with a theme, slots, design tokens and `makeStyle
 > Button, Card, Checkbox, Dialog, Field, Input, Menu, Radio, Select,
 > Skeleton, Spinner, Switch, Table, Tabs, Textarea, Toast, Tooltip.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+  <img alt="Example dashboard built with the components" src="docs/images/dashboard-light.png">
+</picture>
+
+**[Try all components in Storybook](https://alpzen-ch.github.io/alpzen-ui-library/)**
+
+## Why this library
+
+- **Finished look:** light and dark theme, own brand colors and three densities, without setup.
+- **Open inside:** replace every part with slots, or use only the behavior and add your own styles.
+- **Built on the browser:** native dialog and popover instead of portals and `z-index`.
+- **Tested:** every story is checked for accessibility, in Chromium, Firefox and WebKit.
+
+If you need a large, proven set of components today, look at
+[Fluent UI](https://github.com/microsoft/fluentui), whose API this library follows.
+
 ## Installation
 
 ```sh
@@ -61,7 +78,11 @@ Choose how dense the interface is, for a whole app or a part of it:
 Use your own brand with `createLightTheme(brand)` and `createDarkTheme(brand)`, where `brand` is a
 ramp of 16 colors from dark to light. Nested providers accept a partial theme.
 
-React 18 and 19 are supported.
+## Support
+
+- React 18 and 19, also with server rendering. The package contains ES modules only.
+- Chrome and Edge 114, Safari 17 and Firefox 125, or newer. Overlays need the Popover API. Newer
+  details, such as smooth corners, are left out where they are missing.
 
 ## Development
 
@@ -77,6 +98,10 @@ npx playwright install chromium
 npm run build:storybook
 npm run test:browser
 npm run test:browser:update   # accept intended visual changes
+
+# The same without screenshots, also in Firefox and Safari's engine
+npx playwright install --with-deps firefox webkit
+npm run test:browser:all
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and
