@@ -60,6 +60,13 @@ const textPairs: [keyof Theme, keyof Theme][] = [
   ['colorNeutralForegroundOnBrand', 'colorBrandBackgroundHover'],
   ['colorNeutralForegroundOnBrand', 'colorBrandBackgroundPressed'],
   ['colorBrandForeground1', 'colorNeutralBackground1'],
+  // Links also stand on the page and in a message bar.
+  ['colorBrandForeground1', 'colorNeutralBackground2'],
+  ['colorBrandForeground1', 'colorNeutralBackground3'],
+  ['colorBrandForeground1', 'colorBrandBackgroundSubtle'],
+  ['colorBrandForeground1', 'colorSuccessBackground'],
+  ['colorBrandForeground1', 'colorWarningBackground'],
+  ['colorBrandForeground1', 'colorDangerBackground'],
   ['colorBrandForeground1Hover', 'colorNeutralBackground1'],
   ['colorBrandForeground1Pressed', 'colorNeutralBackground1'],
   ['colorBrandForeground2', 'colorBrandBackgroundSubtle'],

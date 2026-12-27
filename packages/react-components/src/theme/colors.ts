@@ -42,8 +42,9 @@ export const lightColors = (brand: BrandVariants) => ({
   colorNeutralStrokeControl: '#838c9b',
   colorNeutralStrokeDisabled: 'rgb(31 52 92 / 0.09)',
 
-  colorBrandForeground1: brand[80],
-  colorBrandForeground1Hover: brand[70],
+  // Darker than the fill of a button, because it also has to be readable on tinted surfaces.
+  colorBrandForeground1: brand[70],
+  colorBrandForeground1Hover: brand[60],
   colorBrandForeground1Pressed: brand[50],
   colorBrandForeground2: brand[60],
   colorBrandBackground: brand[80],
