@@ -4,7 +4,12 @@ import type { Preview } from '@storybook/react-vite';
 
 const preview: Preview = {
   tags: ['autodocs'],
-  parameters: { layout: 'fullscreen', a11y: { test: 'error' } },
+  parameters: {
+    layout: 'fullscreen',
+    a11y: { test: 'error' },
+    // Storybook opens the first page, which should be a component.
+    options: { storySort: { order: ['*', 'About'] } },
+  },
   globalTypes: {
     theme: {
       description: 'Theme',
